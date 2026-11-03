@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import "./DecayTimers.css";
 import { v4 as uuidv4 } from "uuid";
+import { supabase } from "./supabaseClient";
 
 const DECAY_TIMES = {
   Thatch: 4,
@@ -35,6 +36,17 @@ export default function DecayTimers() {
   const [jsonOriginal, setJsonOriginal] = useState(null);
   const [versaoSave, setVersaoSave] = useState(0);
   const [confirmacaoImportacao, setConfirmacaoImportacao] = useState(null);
+  const [sessao, setSessao] = useState(null);
+  const [emailLogin, setEmailLogin] = useState("");
+  const [senhaLogin, setSenhaLogin] = useState("");
+  const [authBusy, setAuthBusy] = useState(false);
+  const [cloudBusy, setCloudBusy] = useState(false);
+  const [cloudMessage, setCloudMessage] = useState("");
+  const [cloudUpdatedAt, setCloudUpdatedAt] = useState(null);
+  const [localReady, setLocalReady] = useState(false);
+  const [modoNuvem, setModoNuvem] = useState(
+    () => localStorage.getItem("decayUser") === "Lambari"
+  );
 
   useEffect(() => {
     const salvas = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -43,12 +55,108 @@ export default function DecayTimers() {
     if (salvas) setBases(salvas);
     if (importTime) setUltimaImportacao(new Date(importTime));
     if (Number.isInteger(versaoSalva) && versaoSalva >= 0) setVersaoSave(versaoSalva);
-    setJsonOriginal(JSON.stringify(salvas));
+    setJsonOriginal(JSON.stringify(salvas ?? []));
+    setLocalReady(true);
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(bases));
-  }, [bases]);
+    if (localReady) localStorage.setItem(STORAGE_KEY, JSON.stringify(bases));
+  }, [bases, localReady]);
+
+  useEffect(() => {
+    let ativo = true;
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (ativo && !error) setSessao(data.session);
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (ativo) setSessao(session);
+    });
+    return () => { ativo = false; subscription.unsubscribe(); };
+  }, []);
+
+  const ativarModoNuvem = () => {
+    localStorage.setItem("decayUser", "Lambari");
+    setModoNuvem(true);
+    setCloudMessage("");
+  };
+
+  const desativarModoNuvem = () => {
+    localStorage.removeItem("decayUser");
+    setModoNuvem(false);
+    setCloudMessage("");
+  };
+
+  const entrar = async (evento) => {
+    evento.preventDefault();
+    setAuthBusy(true);
+    setCloudMessage("");
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: emailLogin.trim(), password: senhaLogin,
+      });
+      if (error) throw error;
+      setSenhaLogin("");
+      setCloudMessage("Autenticado. Use Carregar da nuvem para recuperar seus dados.");
+    } catch (erro) {
+      setCloudMessage(`Erro no login: ${erro.message}`);
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const sair = async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) setCloudMessage(`Erro ao sair: ${error.message}`);
+    else { setCloudMessage("Sessão encerrada."); setCloudUpdatedAt(null); }
+  };
+
+  const salvarNuvem = async () => {
+    if (!sessao?.user?.id || cloudBusy) return;
+    setCloudBusy(true);
+    setCloudMessage("");
+    try {
+      const agora = new Date().toISOString();
+      const novaVersao = versaoSave + 1;
+      const { data, error } = await supabase.from("bbtb_decay_saves").upsert({
+        user_id: sessao.user.id,
+        versao: novaVersao,
+        bases,
+        updated_at: agora,
+      }, { onConflict: "user_id" }).select("updated_at").single();
+      if (error) throw error;
+      setVersaoSave(novaVersao);
+      localStorage.setItem(VERSION_KEY, String(novaVersao));
+      setJsonOriginal(JSON.stringify(bases));
+      setCloudUpdatedAt(data.updated_at);
+      setCloudMessage(`Salvo na nuvem com sucesso (v${novaVersao}).`);
+    } catch (erro) {
+      setCloudMessage(`Erro ao salvar: ${erro.message}`);
+    } finally {
+      setCloudBusy(false);
+    }
+  };
+
+  const carregarNuvem = async () => {
+    if (!sessao?.user?.id || cloudBusy) return;
+    setCloudBusy(true);
+    setCloudMessage("");
+    try {
+      const { data, error } = await supabase.from("bbtb_decay_saves")
+        .select("bases, versao, updated_at")
+        .eq("user_id", sessao.user.id).maybeSingle();
+      if (error) throw error;
+      if (!data) {
+        setCloudMessage("Nenhum save na nuvem ainda. Use Salvar na nuvem para criar o primeiro.");
+        return;
+      }
+      setCloudUpdatedAt(data.updated_at);
+      aplicarImportacao({ bases: data.bases, versao: data.versao, exportedAt: data.updated_at }, "Supabase");
+    } catch (erro) {
+      setCloudMessage(`Erro ao carregar: ${erro.message}`);
+    } finally {
+      setCloudBusy(false);
+    }
+  };
 
   const dadosAlterados = JSON.stringify(bases) !== jsonOriginal;
 
@@ -485,7 +593,50 @@ export default function DecayTimers() {
         </section>
       )}
 
-            {/* Import / Export + Filtros */}
+            {/* Sincronização opcional: visitantes continuam usando localStorage */}
+      <section className="ferramenta decay-cloud-panel">
+        <div className="decay-cloud-header">
+          <div>
+            <h2>☁️ Sincronização Supabase</h2>
+            <p>Opcional. Seus dados locais continuam funcionando normalmente.</p>
+          </div>
+          <span className="decay-cloud-status">
+            {modoNuvem ? (sessao ? "● Autenticado" : "○ Aguardando login") : "Modo local"}
+          </span>
+        </div>
+        {!modoNuvem ? (
+          <button type="button" onClick={ativarModoNuvem}>Ativar modo nuvem neste navegador</button>
+        ) : (
+          <>
+            {sessao ? (
+              <>
+                <p>Conta: <strong>{sessao.user.email}</strong></p>
+                <div className="decay-cloud-actions">
+                  <button type="button" className="decay-btn-primary" onClick={salvarNuvem} disabled={cloudBusy}>
+                    {cloudBusy ? "Aguarde..." : "☁️ Salvar na nuvem"}
+                  </button>
+                  <button type="button" onClick={carregarNuvem} disabled={cloudBusy}>
+                    {cloudBusy ? "Aguarde..." : "📥 Carregar da nuvem"}
+                  </button>
+                  <button type="button" onClick={sair}>Sair da conta</button>
+                </div>
+                <p className="decay-cloud-hint">O salvamento na nuvem é manual. Carregar abre uma confirmação antes de substituir suas bases locais.</p>
+                {cloudUpdatedAt && <p>Último registro na nuvem: {new Date(cloudUpdatedAt).toLocaleString("pt-BR")}</p>}
+              </>
+            ) : (
+              <form className="decay-cloud-login" onSubmit={entrar}>
+                <input className="input-text" type="email" autoComplete="username" required placeholder="E-mail cadastrado no Supabase" value={emailLogin} onChange={(e) => setEmailLogin(e.target.value)} />
+                <input className="input-text" type="password" autoComplete="current-password" required placeholder="Senha" value={senhaLogin} onChange={(e) => setSenhaLogin(e.target.value)} />
+                <button type="submit" className="decay-btn-primary" disabled={authBusy}>{authBusy ? "Entrando..." : "Entrar"}</button>
+              </form>
+            )}
+            <button type="button" className="decay-cloud-local" onClick={desativarModoNuvem}>Usar somente localStorage</button>
+          </>
+        )}
+        {cloudMessage && <p className="decay-cloud-feedback" role="status">{cloudMessage}</p>}
+      </section>
+
+      {/* Import / Export + Filtros */}
       <section className="ferramenta" style={{ display: "flex", gap: "2rem", flexWrap: "wrap"}}>
         <div className="div-importacoes">
           <h2>Importar / Exportar</h2>

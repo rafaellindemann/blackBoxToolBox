@@ -131,3 +131,15 @@
   border-color: #555;
   opacity: 0.85;
 }
+
+
+/* Sincronização opcional com Supabase */
+.decay-cloud-header { display:flex;justify-content:space-between;align-items:start;gap:1rem;flex-wrap:wrap;margin-bottom:1rem; }
+.decay-cloud-header h2 { margin-bottom:.3rem; }
+.decay-cloud-status {border:1px solid #444;border-radius:999px;padding:.4rem .7rem;color:var(--cor-laranja);font-size:.8rem;white-space:nowrap;}
+.decay-cloud-actions,.decay-cloud-login {display:flex;flex-wrap:wrap;gap:.65rem;margin:.9rem 0;align-items:center;}
+.decay-cloud-login input {flex:1 1 220px;min-width:0;}
+.decay-cloud-local {margin-top:.75rem;color:#aaa!important;}
+.decay-cloud-hint {font-size:.8rem;margin-top:.6rem;}
+.decay-cloud-feedback {margin-top:.7rem;padding:.65rem .8rem;border:1px solid #444;border-radius:8px;background:#171717;overflow-wrap:anywhere;}
+.decay-cloud-panel button:disabled {opacity:.5;cursor:wait;}
