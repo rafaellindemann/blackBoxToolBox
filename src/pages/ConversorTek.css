@@ -13,7 +13,7 @@
   
 }
 
-.input-number, .input-text, select {
+.conversor-container .input-number, .conversor-container .input-text, .conversor-container select {
   background-color: var(--cor-input);
   color: var(--cor-texto);
   border: 1px solid var(--cor-borda);
@@ -24,13 +24,13 @@
 
 .input-number:focus,
 .input-text:focus,
-select:focus {
+.conversor-container select:focus {
   border-color: var(--cor-laranja);
   outline: none;
   box-shadow: 0 0 5px var(--cor-laranja);
 }
 
-table {
+.conversor-container table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 1rem;
@@ -40,7 +40,7 @@ table {
   display: block;
 }
 
-th, td {
+.conversor-container th, .conversor-container td {
   padding: 0.6rem;
   border-bottom: 1px solid var(--cor-borda);
   text-align: center;
@@ -49,12 +49,12 @@ th, td {
   white-space: normal;
 }
 
-th {
+.conversor-container th {
   background-color: var(--cor-tabela-header);
   color: var(--cor-laranja);
 }
 
-tr:hover {
+.conversor-container tr:hover {
   background-color: var(--cor-hover);
 }
 
@@ -163,7 +163,7 @@ tr:hover {
 
 .item-grid .inativo {
   background-color: var(--cor-inativo);
-  color: #ccc;
+  color: var(--color-text-muted);
   text-decoration: line-through;
 }
 
@@ -179,15 +179,15 @@ tr:hover {
 }
 
 .btn-fechar:hover {
-  background-color: #e6952f;
+  background-color: var(--color-accent-hover);
 }
 
 @media (max-width: 768px) {
-  table {
+  .conversor-container table {
     font-size: 0.85rem;
   }
 
-  th, td {
+  .conversor-container th, .conversor-container td {
     padding: 0.4rem;
   }
 
@@ -223,3 +223,4 @@ tr:hover {
   from { transform: scale(1); opacity: 1; }
   to { transform: scale(1.1); opacity: 0.8; }
 }
+.tek-tools { padding:12px; } .tek-tools-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:12px; align-items:start; } .tek-tools .conversor-container { padding:0; gap:8px; min-width:0; align-items:stretch; } .tek-tools .ferramenta { border:1px solid var(--color-border); box-shadow:none; min-width:0; background:var(--color-surface); } .tek-tools h1 { font-size:1.2rem; } .tek-tools h2 { font-size:1rem; } .tek-tools table { margin:0; } .modal-config .modal-content { max-height:90dvh; overflow:auto; }

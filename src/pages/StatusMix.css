@@ -18,7 +18,7 @@
 
 .statusmix-header p,
 .statusmix-card p {
-  color: #aaa;
+  color: var(--color-text-muted);
 }
 
 .statusmix-card {
@@ -70,7 +70,7 @@
 }
 
 .statusmix-card label > span {
-  color: #bbb;
+  color: var(--color-text-muted);
   font-size: 0.82rem;
   font-weight: bold;
   text-transform: uppercase;
@@ -84,7 +84,7 @@
   min-height: 42px;
   padding: 0.65rem 0.75rem;
   background: var(--cor-input);
-  border: 1px solid #3a3a3a;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -113,9 +113,9 @@
 
 .statusmix-container button,
 .statusmix-modal button {
-  border: 1px solid #444;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #292929;
+  background: var(--color-surface-raised);
   padding: 0.65rem 0.9rem;
   cursor: pointer;
   transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
@@ -139,20 +139,20 @@
   min-height: 42px;
   font-size: 1.3rem;
   font-weight: bold;
-  color: #171717;
+  color: var(--color-bg);
   background: var(--cor-laranja) !important;
   border-color: var(--cor-laranja) !important;
 }
 
 .btn-principal {
   background: var(--cor-laranja) !important;
-  color: #171717 !important;
+  color: var(--color-bg) !important;
   border-color: var(--cor-laranja) !important;
   font-weight: bold;
 }
 
 .btn-secundario {
-  color: #ccc;
+  color: var(--color-text-muted);
 }
 
 .form-actions {
@@ -165,7 +165,7 @@
 }
 
 .btn-icone-perigo:hover {
-  border-color: crimson !important;
+  border-color: var(--color-danger) !important;
 }
 
 .perfect-card {
@@ -185,7 +185,7 @@
 }
 
 .perfect-count {
-  color: #aaa;
+  color: var(--color-text-muted);
   font-size: 0.85rem;
 }
 
@@ -199,13 +199,13 @@
   min-width: 0;
   padding: 1rem;
   border-radius: 10px;
-  background: #171717;
-  border: 1px solid #333;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
 }
 
 .perfect-stat .perfect-label {
   display: block;
-  color: #aaa;
+  color: var(--color-text-muted);
   font-size: 0.78rem;
   text-transform: uppercase;
   margin-bottom: 0.35rem;
@@ -220,7 +220,7 @@
 
 .perfect-stat small {
   display: block;
-  color: #ddd;
+  color: var(--color-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -228,7 +228,7 @@
 
 .table-wrap {
   overflow-x: auto;
-  border: 1px solid #333;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
 }
 
@@ -259,7 +259,7 @@
 }
 
 .statusmix-table tbody tr:hover td {
-  background-color: #202020;
+  background-color: var(--color-surface);
 }
 
 .statusmix-table .dino-name {
@@ -322,7 +322,7 @@
 .statusmix-modal {
   width: min(440px, 100%);
   background: var(--cor-modal);
-  border: 1px solid #444;
+  border: 1px solid var(--color-border);
   border-radius: 14px;
   padding: 1.25rem;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
@@ -334,7 +334,7 @@
 }
 
 .statusmix-modal p {
-  color: #aaa;
+  color: var(--color-text-muted);
   margin-bottom: 1rem;
 }
 
@@ -392,11 +392,11 @@
   padding: 0.75rem 1rem;
   border: 1px solid rgba(255, 165, 51, 0.35);
   border-radius: 10px;
-  background: #171717;
+  background: var(--color-bg);
 }
 
 .nivel-preview span {
-  color: #aaa;
+  color: var(--color-text-muted);
   font-size: 0.78rem;
   font-weight: bold;
   text-transform: uppercase;
@@ -425,7 +425,7 @@
   opacity: 0.28;
   cursor: not-allowed;
   transform: none;
-  border-color: #444;
+  border-color: var(--color-border);
 }
 
 @media (max-width: 600px) {
@@ -475,8 +475,8 @@
   min-width: 150px;
   padding: 0.7rem 0.85rem;
   border-radius: 9px;
-  border: 1px solid #333;
-  background: #171717;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
 }
 
 .save-info-item span {
@@ -490,7 +490,7 @@
 }
 
 .save-info-item strong {
-  color: #ddd;
+  color: var(--color-text);
   font-size: 0.88rem;
   font-weight: bold;
 }
@@ -521,4 +521,4 @@
   }
 }
 
-.statusmix-modal-eyebrow{display:block;color:var(--cor-laranja);font-size:.7rem;font-weight:bold;letter-spacing:.12em;margin-bottom:.35rem}.statusmix-import-modal{width:min(560px,100%)}.statusmix-import-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:.25rem}.statusmix-import-summary>div{min-width:0;padding:.7rem .85rem;border-radius:9px;border:1px solid #333;background:#171717}.statusmix-import-summary span{display:block;color:#888;font-size:.7rem;font-weight:bold;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem}.statusmix-import-summary strong{display:block;color:#ddd;font-size:.88rem;overflow:hidden;text-overflow:ellipsis}.statusmix-import-summary>div:nth-child(3) strong{color:var(--cor-laranja)}@media(max-width:600px){.statusmix-import-summary{grid-template-columns:repeat(2,1fr)}}@media(max-width:420px){.statusmix-import-summary{grid-template-columns:1fr}}
+.statusmix-modal-eyebrow{display:block;color:var(--cor-laranja);font-size:.7rem;font-weight:bold;letter-spacing:.12em;margin-bottom:.35rem}.statusmix-import-modal{width:min(560px,100%)}.statusmix-import-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:.25rem}.statusmix-import-summary>div{min-width:0;padding:.7rem .85rem;border-radius:9px;border:1px solid var(--color-border);background:var(--color-bg)}.statusmix-import-summary span{display:block;color:#888;font-size:.7rem;font-weight:bold;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem}.statusmix-import-summary strong{display:block;color:var(--color-text);font-size:.88rem;overflow:hidden;text-overflow:ellipsis}.statusmix-import-summary>div:nth-child(3) strong{color:var(--cor-laranja)}@media(max-width:600px){.statusmix-import-summary{grid-template-columns:repeat(2,1fr)}}@media(max-width:420px){.statusmix-import-summary{grid-template-columns:1fr}}

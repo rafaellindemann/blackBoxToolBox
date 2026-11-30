@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font: 14px system-ui, sans-serif; }
+#root { min-height: 100dvh; display: flex; flex-direction: column; }
+h1,h2,h3,p { margin: 0; }
+h1,h2 { color: var(--color-accent); }
+button,input,select,textarea { font: inherit; color: inherit; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; padding: 7px 10px; max-width: 100%; }
+button { cursor: pointer; }
+button:hover { border-color: var(--color-accent); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+input[type=checkbox],input[type=radio] { accent-color: var(--color-accent); }
+a { color: var(--color-accent); }
+.bbtb-page { flex: 1; min-width: 0; }
+.bbtb-page > * { max-width: 100%; }
+@media (pointer: coarse) { button,input,select { min-height: 40px; } input[type=checkbox],input[type=radio] { min-height: 0; } }
+@media (max-width: 700px) { input,select,textarea { font-size: 16px; } }
+@media(max-width:700px) {
+  .bbtb-page .conversor-container { padding:8px; gap:10px; }
+  .bbtb-page .ferramenta { max-width:100%; min-width:0; overflow-x:auto; }
+  .bbtb-page .modal-content { min-width:0; max-width:94vw; max-height:90dvh; overflow:auto; }
+  .bbtb-page .dark-theme { padding:10px; }
+}

@@ -64,6 +64,7 @@ export default function DecayTimers() {
   }, [bases, localReady]);
 
   useEffect(() => {
+    if (!supabase) return;
     let ativo = true;
     supabase.auth.getSession().then(({ data, error }) => {
       if (ativo && !error) setSessao(data.session);
@@ -88,6 +89,7 @@ export default function DecayTimers() {
 
   const entrar = async (evento) => {
     evento.preventDefault();
+    if (!supabase) { setCloudMessage("Configure o Supabase no .env.local."); return; }
     setAuthBusy(true);
     setCloudMessage("");
     try {

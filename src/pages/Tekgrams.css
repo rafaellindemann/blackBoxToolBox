@@ -19,7 +19,7 @@
 
 .tekgrams-header p,
 .tekgrams-note {
-  color: #aaa;
+  color: var(--color-text-muted);
 }
 
 .tekgrams-source {
@@ -53,7 +53,7 @@
 
 .tekgrams-toolbar label > span,
 .tekgrams-selection-summary span {
-  color: #999;
+  color: var(--color-text-muted);
   font-size: 0.72rem;
   font-weight: bold;
   text-transform: uppercase;
@@ -65,7 +65,7 @@
   width: 100%;
   padding: 0.65rem 0.75rem;
   background: var(--cor-input);
-  border: 1px solid #3a3a3a;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   outline: none;
 }
@@ -85,15 +85,15 @@
   min-width: 0;
   min-height: 42px;
   padding: 0.55rem 0.7rem;
-  background: #171717;
-  border: 1px solid #333;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
 }
 
 .tekgrams-selection-summary strong {
   display: block;
   margin-top: 0.15rem;
-  color: #ddd;
+  color: var(--color-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -102,9 +102,9 @@
 .tekgrams-reset {
   min-height: 42px;
   padding: 0.65rem 0.9rem;
-  border: 1px solid #444;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #292929;
+  background: var(--color-surface-raised);
   cursor: pointer;
 }
 
@@ -124,7 +124,7 @@
 .tekgrams-table-wrap {
   max-width: 100%;
   overflow: auto;
-  border: 1px solid #333;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
 }
 
@@ -133,7 +133,7 @@
   min-width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  background: #171717;
+  background: var(--color-bg);
 }
 
 .tekgrams-table th,
@@ -209,7 +209,7 @@
 .meta-row th,
 .meta-row td {
   font-size: 0.78rem;
-  color: #bbb;
+  color: var(--color-text-muted);
 }
 
 .element-row td {
@@ -246,7 +246,7 @@
 .tekgrams-empty {
   padding: 2rem;
   text-align: center;
-  color: #aaa;
+  color: var(--color-text-muted);
 }
 
 .tekgrams-note {

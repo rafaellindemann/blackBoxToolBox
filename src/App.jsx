@@ -7,7 +7,7 @@ function App() {
   return (
     <>
       <Navbar />
-      <Outlet />
+      <div className="bbtb-page"><Outlet /></div>
     </>
   )
 }
