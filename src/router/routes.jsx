@@ -9,6 +9,7 @@ import DecayTimers from "../pages/DecayTimers";
 import EstoqueDinos from "../pages/EstoqueDinos";
 import StatusMix from "../pages/StatusMix";
 import Tekgrams from "../pages/Tekgrams";
+import ColorTracker from "../pages/ColorTracker";
 
 const router = createBrowserRouter([
   {
@@ -24,6 +25,7 @@ const router = createBrowserRouter([
       { path: "/tradutor", element: <TradutorTek /> },
       { path: "/imprinttimers", element: <BlackBoxImprintTimers /> },
       { path: "/estoque", element: <EstoqueDinos /> },
+      { path: "/color-tracker", element: <ColorTracker /> },
     ],
   },
 ]);

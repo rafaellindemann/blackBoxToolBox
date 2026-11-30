@@ -1,0 +1,2272 @@
+[
+  {
+    "id": 1,
+    "name": "Red",
+    "hex": "#FF0000",
+    "rgb": [
+      255,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Blue",
+    "hex": "#0000FF",
+    "rgb": [
+      0,
+      0,
+      255
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Green",
+    "hex": "#00FF00",
+    "rgb": [
+      0,
+      255,
+      0
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Yellow",
+    "hex": "#FFFF00",
+    "rgb": [
+      255,
+      255,
+      0
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Cyan",
+    "hex": "#00FFFF",
+    "rgb": [
+      0,
+      255,
+      255
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Magenta",
+    "hex": "#FF00FF",
+    "rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Light Green",
+    "hex": "#C0FFBA",
+    "rgb": [
+      192,
+      255,
+      186
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Light Grey",
+    "hex": "#C8CACA",
+    "rgb": [
+      200,
+      202,
+      202
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Light Brown",
+    "hex": "#786759",
+    "rgb": [
+      120,
+      103,
+      89
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Light Orange",
+    "hex": "#FFB46C",
+    "rgb": [
+      255,
+      180,
+      108
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Light Yellow",
+    "hex": "#FFFA8A",
+    "rgb": [
+      255,
+      250,
+      138
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Light Red",
+    "hex": "#FF756C",
+    "rgb": [
+      255,
+      117,
+      108
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Dark Grey",
+    "hex": "#7B7B7B",
+    "rgb": [
+      123,
+      123,
+      123
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Black",
+    "hex": "#3B3B3B",
+    "rgb": [
+      59,
+      59,
+      59
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Brown",
+    "hex": "#593A2A",
+    "rgb": [
+      89,
+      58,
+      42
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Dark Green",
+    "hex": "#224900",
+    "rgb": [
+      34,
+      73,
+      0
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Dark Red",
+    "hex": "#812118",
+    "rgb": [
+      129,
+      33,
+      24
+    ]
+  },
+  {
+    "id": 18,
+    "name": "White",
+    "hex": "#FFFFFF",
+    "rgb": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Dino Light Red",
+    "hex": "#FFA8A8",
+    "rgb": [
+      255,
+      168,
+      168
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Dino Dark Red",
+    "hex": "#592B2B",
+    "rgb": [
+      89,
+      43,
+      43
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Dino Light Orange",
+    "hex": "#FFB694",
+    "rgb": [
+      255,
+      182,
+      148
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Dino Dark Orange",
+    "hex": "#88532F",
+    "rgb": [
+      136,
+      83,
+      47
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Dino Light Yellow",
+    "hex": "#CACAA0",
+    "rgb": [
+      202,
+      202,
+      160
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Dino Dark Yellow",
+    "hex": "#94946C",
+    "rgb": [
+      148,
+      148,
+      108
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Dino Light Green",
+    "hex": "#E0FFE0",
+    "rgb": [
+      224,
+      255,
+      224
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Dino Medium Green",
+    "hex": "#799479",
+    "rgb": [
+      121,
+      148,
+      121
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Dino Dark Green",
+    "hex": "#224122",
+    "rgb": [
+      34,
+      65,
+      34
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Dino Light Blue",
+    "hex": "#D9E0FF",
+    "rgb": [
+      217,
+      224,
+      255
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Dino Dark Blue",
+    "hex": "#394263",
+    "rgb": [
+      57,
+      66,
+      99
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Dino Light Purple",
+    "hex": "#E4D9FF",
+    "rgb": [
+      228,
+      217,
+      255
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Dino Dark Purple",
+    "hex": "#403459",
+    "rgb": [
+      64,
+      52,
+      89
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Dino Light Brown",
+    "hex": "#FFE0BA",
+    "rgb": [
+      255,
+      224,
+      186
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Dino Medium Brown",
+    "hex": "#948575",
+    "rgb": [
+      148,
+      133,
+      117
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Dino Dark Brown",
+    "hex": "#594E41",
+    "rgb": [
+      89,
+      78,
+      65
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Dino Darker Grey",
+    "hex": "#595959",
+    "rgb": [
+      89,
+      89,
+      89
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Dino Albino",
+    "hex": "#FFFFFF",
+    "rgb": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "id": 37,
+    "name": "BigFoot0",
+    "hex": "#B79683",
+    "rgb": [
+      183,
+      150,
+      131
+    ]
+  },
+  {
+    "id": 38,
+    "name": "BigFoot4",
+    "hex": "#EADAD5",
+    "rgb": [
+      234,
+      218,
+      213
+    ]
+  },
+  {
+    "id": 39,
+    "name": "BigFoot5",
+    "hex": "#D0A794",
+    "rgb": [
+      208,
+      167,
+      148
+    ]
+  },
+  {
+    "id": 40,
+    "name": "WolfFur",
+    "hex": "#C3B39F",
+    "rgb": [
+      195,
+      179,
+      159
+    ]
+  },
+  {
+    "id": 41,
+    "name": "DarkWolfFur",
+    "hex": "#887666",
+    "rgb": [
+      136,
+      118,
+      102
+    ]
+  },
+  {
+    "id": 42,
+    "name": "DragonBase0",
+    "hex": "#A0664B",
+    "rgb": [
+      160,
+      102,
+      75
+    ]
+  },
+  {
+    "id": 43,
+    "name": "DragonBase1",
+    "hex": "#CB7956",
+    "rgb": [
+      203,
+      121,
+      86
+    ]
+  },
+  {
+    "id": 44,
+    "name": "DragonFire",
+    "hex": "#BC4F00",
+    "rgb": [
+      188,
+      79,
+      0
+    ]
+  },
+  {
+    "id": 45,
+    "name": "DragonGreen0",
+    "hex": "#79846C",
+    "rgb": [
+      121,
+      132,
+      108
+    ]
+  },
+  {
+    "id": 46,
+    "name": "DragonGreen1",
+    "hex": "#909C79",
+    "rgb": [
+      144,
+      156,
+      121
+    ]
+  },
+  {
+    "id": 47,
+    "name": "DragonGreen2",
+    "hex": "#A5A48B",
+    "rgb": [
+      165,
+      164,
+      139
+    ]
+  },
+  {
+    "id": 48,
+    "name": "DragonGreen3",
+    "hex": "#74939C",
+    "rgb": [
+      116,
+      147,
+      156
+    ]
+  },
+  {
+    "id": 49,
+    "name": "WyvernPurple0",
+    "hex": "#787496",
+    "rgb": [
+      120,
+      116,
+      150
+    ]
+  },
+  {
+    "id": 50,
+    "name": "WyvernPurple1",
+    "hex": "#B0A2C0",
+    "rgb": [
+      176,
+      162,
+      192
+    ]
+  },
+  {
+    "id": 51,
+    "name": "WyvernBlue0",
+    "hex": "#6281A7",
+    "rgb": [
+      98,
+      129,
+      167
+    ]
+  },
+  {
+    "id": 52,
+    "name": "WyvernBlue1",
+    "hex": "#485C75",
+    "rgb": [
+      72,
+      92,
+      117
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Dino Medium Blue",
+    "hex": "#5FA4EA",
+    "rgb": [
+      95,
+      164,
+      234
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Dino Deep Blue",
+    "hex": "#4568D4",
+    "rgb": [
+      69,
+      104,
+      212
+    ]
+  },
+  {
+    "id": 55,
+    "name": "NearWhite",
+    "hex": "#EDEDED",
+    "rgb": [
+      237,
+      237,
+      237
+    ]
+  },
+  {
+    "id": 56,
+    "name": "NearBlack",
+    "hex": "#515151",
+    "rgb": [
+      81,
+      81,
+      81
+    ]
+  },
+  {
+    "id": 57,
+    "name": "DarkTurquoise",
+    "hex": "#184546",
+    "rgb": [
+      24,
+      69,
+      70
+    ]
+  },
+  {
+    "id": 58,
+    "name": "MediumTurquoise",
+    "hex": "#007060",
+    "rgb": [
+      0,
+      112,
+      96
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Turquoise",
+    "hex": "#00C5AB",
+    "rgb": [
+      0,
+      197,
+      171
+    ]
+  },
+  {
+    "id": 60,
+    "name": "GreenSlate",
+    "hex": "#40594C",
+    "rgb": [
+      64,
+      89,
+      76
+    ]
+  },
+  {
+    "id": 61,
+    "name": "Sage",
+    "hex": "#3E4F40",
+    "rgb": [
+      62,
+      79,
+      64
+    ]
+  },
+  {
+    "id": 62,
+    "name": "DarkWarmGray",
+    "hex": "#3B3938",
+    "rgb": [
+      59,
+      57,
+      56
+    ]
+  },
+  {
+    "id": 63,
+    "name": "MediumWarmGray",
+    "hex": "#585554",
+    "rgb": [
+      88,
+      85,
+      84
+    ]
+  },
+  {
+    "id": 64,
+    "name": "LightWarmGray",
+    "hex": "#9B9290",
+    "rgb": [
+      155,
+      146,
+      144
+    ]
+  },
+  {
+    "id": 65,
+    "name": "DarkCement",
+    "hex": "#525B56",
+    "rgb": [
+      82,
+      91,
+      86
+    ]
+  },
+  {
+    "id": 66,
+    "name": "LightCement",
+    "hex": "#8AA196",
+    "rgb": [
+      138,
+      161,
+      150
+    ]
+  },
+  {
+    "id": 67,
+    "name": "LightPink",
+    "hex": "#E8B0FF",
+    "rgb": [
+      232,
+      176,
+      255
+    ]
+  },
+  {
+    "id": 68,
+    "name": "DeepPink",
+    "hex": "#FF119A",
+    "rgb": [
+      255,
+      17,
+      154
+    ]
+  },
+  {
+    "id": 69,
+    "name": "DarkViolet",
+    "hex": "#730046",
+    "rgb": [
+      115,
+      0,
+      70
+    ]
+  },
+  {
+    "id": 70,
+    "name": "DarkMagenta",
+    "hex": "#B70042",
+    "rgb": [
+      183,
+      0,
+      66
+    ]
+  },
+  {
+    "id": 71,
+    "name": "BurntSienna",
+    "hex": "#7E331E",
+    "rgb": [
+      126,
+      51,
+      30
+    ]
+  },
+  {
+    "id": 72,
+    "name": "MediumAutumn",
+    "hex": "#A93000",
+    "rgb": [
+      169,
+      48,
+      0
+    ]
+  },
+  {
+    "id": 73,
+    "name": "Vermillion",
+    "hex": "#EF3100",
+    "rgb": [
+      239,
+      49,
+      0
+    ]
+  },
+  {
+    "id": 74,
+    "name": "Coral",
+    "hex": "#FF5834",
+    "rgb": [
+      255,
+      88,
+      52
+    ]
+  },
+  {
+    "id": 75,
+    "name": "Orange",
+    "hex": "#FF7F00",
+    "rgb": [
+      255,
+      127,
+      0
+    ]
+  },
+  {
+    "id": 76,
+    "name": "Peach",
+    "hex": "#FFA73A",
+    "rgb": [
+      255,
+      167,
+      58
+    ]
+  },
+  {
+    "id": 77,
+    "name": "LightAutumn",
+    "hex": "#AE7000",
+    "rgb": [
+      174,
+      112,
+      0
+    ]
+  },
+  {
+    "id": 78,
+    "name": "Mustard",
+    "hex": "#949427",
+    "rgb": [
+      148,
+      148,
+      39
+    ]
+  },
+  {
+    "id": 79,
+    "name": "ActualBlack",
+    "hex": "#171717",
+    "rgb": [
+      23,
+      23,
+      23
+    ]
+  },
+  {
+    "id": 80,
+    "name": "MidnightBlue",
+    "hex": "#191D36",
+    "rgb": [
+      25,
+      29,
+      54
+    ]
+  },
+  {
+    "id": 81,
+    "name": "DarkBlue",
+    "hex": "#152B3A",
+    "rgb": [
+      21,
+      43,
+      58
+    ]
+  },
+  {
+    "id": 82,
+    "name": "BlackSands",
+    "hex": "#302531",
+    "rgb": [
+      48,
+      37,
+      49
+    ]
+  },
+  {
+    "id": 83,
+    "name": "LemonLime",
+    "hex": "#A8FF44",
+    "rgb": [
+      168,
+      255,
+      68
+    ]
+  },
+  {
+    "id": 84,
+    "name": "Mint",
+    "hex": "#38E985",
+    "rgb": [
+      56,
+      233,
+      133
+    ]
+  },
+  {
+    "id": 85,
+    "name": "Jade",
+    "hex": "#008840",
+    "rgb": [
+      0,
+      136,
+      64
+    ]
+  },
+  {
+    "id": 86,
+    "name": "PineGreen",
+    "hex": "#0F552E",
+    "rgb": [
+      15,
+      85,
+      46
+    ]
+  },
+  {
+    "id": 87,
+    "name": "SpruceGreen",
+    "hex": "#005B45",
+    "rgb": [
+      0,
+      91,
+      69
+    ]
+  },
+  {
+    "id": 88,
+    "name": "LeafGreen",
+    "hex": "#5B9725",
+    "rgb": [
+      91,
+      151,
+      37
+    ]
+  },
+  {
+    "id": 89,
+    "name": "DarkLavender",
+    "hex": "#5E275F",
+    "rgb": [
+      94,
+      39,
+      95
+    ]
+  },
+  {
+    "id": 90,
+    "name": "MediumLavender",
+    "hex": "#853587",
+    "rgb": [
+      133,
+      53,
+      135
+    ]
+  },
+  {
+    "id": 91,
+    "name": "Lavender",
+    "hex": "#BD77BE",
+    "rgb": [
+      189,
+      119,
+      190
+    ]
+  },
+  {
+    "id": 92,
+    "name": "DarkTeal",
+    "hex": "#0E404A",
+    "rgb": [
+      14,
+      64,
+      74
+    ]
+  },
+  {
+    "id": 93,
+    "name": "MediumTeal",
+    "hex": "#105563",
+    "rgb": [
+      16,
+      85,
+      99
+    ]
+  },
+  {
+    "id": 94,
+    "name": "Teal",
+    "hex": "#14849C",
+    "rgb": [
+      20,
+      132,
+      156
+    ]
+  },
+  {
+    "id": 95,
+    "name": "PowderBlue",
+    "hex": "#82A7FF",
+    "rgb": [
+      130,
+      167,
+      255
+    ]
+  },
+  {
+    "id": 96,
+    "name": "Glacial",
+    "hex": "#ACEAFF",
+    "rgb": [
+      172,
+      234,
+      255
+    ]
+  },
+  {
+    "id": 97,
+    "name": "Cammo",
+    "hex": "#505118",
+    "rgb": [
+      80,
+      81,
+      24
+    ]
+  },
+  {
+    "id": 98,
+    "name": "DryMoss",
+    "hex": "#766E3F",
+    "rgb": [
+      118,
+      110,
+      63
+    ]
+  },
+  {
+    "id": 99,
+    "name": "Custard",
+    "hex": "#C0BD5E",
+    "rgb": [
+      192,
+      189,
+      94
+    ]
+  },
+  {
+    "id": 100,
+    "name": "Cream",
+    "hex": "#F4FFC0",
+    "rgb": [
+      244,
+      255,
+      192
+    ]
+  },
+  {
+    "id": 128,
+    "name": "Burn Coloring",
+    "hex": "#360000",
+    "rgb": [
+      54,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 129,
+    "name": "Scab Coloring",
+    "hex": "#660000",
+    "rgb": [
+      102,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 130,
+    "name": "Gore Coloring",
+    "hex": "#B20000",
+    "rgb": [
+      178,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 131,
+    "name": "Red Coloring",
+    "hex": "#FF0000",
+    "rgb": [
+      255,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 132,
+    "name": "Tulip Coloring",
+    "hex": "#FF7272",
+    "rgb": [
+      255,
+      114,
+      114
+    ]
+  },
+  {
+    "id": 133,
+    "name": "Salmon Coloring",
+    "hex": "#FFBEBE",
+    "rgb": [
+      255,
+      190,
+      190
+    ]
+  },
+  {
+    "id": 134,
+    "name": "Incense Coloring",
+    "hex": "#D88C8C",
+    "rgb": [
+      216,
+      140,
+      140
+    ]
+  },
+  {
+    "id": 135,
+    "name": "Edocha Coloring",
+    "hex": "#A55454",
+    "rgb": [
+      165,
+      84,
+      84
+    ]
+  },
+  {
+    "id": 136,
+    "name": "Bronze Coloring",
+    "hex": "#361F00",
+    "rgb": [
+      54,
+      31,
+      0
+    ]
+  },
+  {
+    "id": 137,
+    "name": "Terracotta Coloring",
+    "hex": "#663600",
+    "rgb": [
+      102,
+      54,
+      0
+    ]
+  },
+  {
+    "id": 138,
+    "name": "Windsor Coloring",
+    "hex": "#B25900",
+    "rgb": [
+      178,
+      89,
+      0
+    ]
+  },
+  {
+    "id": 139,
+    "name": "Orange Coloring",
+    "hex": "#FF7E00",
+    "rgb": [
+      255,
+      126,
+      0
+    ]
+  },
+  {
+    "id": 140,
+    "name": "Cantaloupe Coloring",
+    "hex": "#FFB872",
+    "rgb": [
+      255,
+      184,
+      114
+    ]
+  },
+  {
+    "id": 141,
+    "name": "Peach Coloring",
+    "hex": "#FFDEBE",
+    "rgb": [
+      255,
+      222,
+      190
+    ]
+  },
+  {
+    "id": 142,
+    "name": "Latte Coloring",
+    "hex": "#D8B28C",
+    "rgb": [
+      216,
+      178,
+      140
+    ]
+  },
+  {
+    "id": 143,
+    "name": "Dirt Coloring",
+    "hex": "#A57B54",
+    "rgb": [
+      165,
+      123,
+      84
+    ]
+  },
+  {
+    "id": 144,
+    "name": "Drab Coloring",
+    "hex": "#363600",
+    "rgb": [
+      54,
+      54,
+      0
+    ]
+  },
+  {
+    "id": 145,
+    "name": "Olive Coloring",
+    "hex": "#666600",
+    "rgb": [
+      102,
+      102,
+      0
+    ]
+  },
+  {
+    "id": 146,
+    "name": "Citron Coloring",
+    "hex": "#B1B200",
+    "rgb": [
+      177,
+      178,
+      0
+    ]
+  },
+  {
+    "id": 147,
+    "name": "Yellow Coloring",
+    "hex": "#FFFF00",
+    "rgb": [
+      255,
+      255,
+      0
+    ]
+  },
+  {
+    "id": 148,
+    "name": "Canary Coloring",
+    "hex": "#FFFF72",
+    "rgb": [
+      255,
+      255,
+      114
+    ]
+  },
+  {
+    "id": 149,
+    "name": "Buttermilk Coloring",
+    "hex": "#FFFFBE",
+    "rgb": [
+      255,
+      255,
+      190
+    ]
+  },
+  {
+    "id": 150,
+    "name": "Khaki Coloring",
+    "hex": "#D8D88C",
+    "rgb": [
+      216,
+      216,
+      140
+    ]
+  },
+  {
+    "id": 151,
+    "name": "Mold Coloring",
+    "hex": "#A5A554",
+    "rgb": [
+      165,
+      165,
+      84
+    ]
+  },
+  {
+    "id": 152,
+    "name": "Swamp Coloring",
+    "hex": "#1F3600",
+    "rgb": [
+      31,
+      54,
+      0
+    ]
+  },
+  {
+    "id": 153,
+    "name": "Avocado Coloring",
+    "hex": "#366600",
+    "rgb": [
+      54,
+      102,
+      0
+    ]
+  },
+  {
+    "id": 154,
+    "name": "Orc Coloring",
+    "hex": "#59B200",
+    "rgb": [
+      89,
+      178,
+      0
+    ]
+  },
+  {
+    "id": 155,
+    "name": "Chartreuse Coloring",
+    "hex": "#7FFF00",
+    "rgb": [
+      127,
+      255,
+      0
+    ]
+  },
+  {
+    "id": 156,
+    "name": "Menthol Coloring",
+    "hex": "#B8FF72",
+    "rgb": [
+      184,
+      255,
+      114
+    ]
+  },
+  {
+    "id": 157,
+    "name": "Nyanza Coloring",
+    "hex": "#DEFFBE",
+    "rgb": [
+      222,
+      255,
+      190
+    ]
+  },
+  {
+    "id": 158,
+    "name": "Putrescence Coloring",
+    "hex": "#B2D88C",
+    "rgb": [
+      178,
+      216,
+      140
+    ]
+  },
+  {
+    "id": 159,
+    "name": "Filth Coloring",
+    "hex": "#7BA554",
+    "rgb": [
+      123,
+      165,
+      84
+    ]
+  },
+  {
+    "id": 160,
+    "name": "Nori Coloring",
+    "hex": "#003600",
+    "rgb": [
+      0,
+      54,
+      0
+    ]
+  },
+  {
+    "id": 161,
+    "name": "Hunter Coloring",
+    "hex": "#006600",
+    "rgb": [
+      0,
+      102,
+      0
+    ]
+  },
+  {
+    "id": 162,
+    "name": "Emerald Coloring",
+    "hex": "#00B200",
+    "rgb": [
+      0,
+      178,
+      0
+    ]
+  },
+  {
+    "id": 163,
+    "name": "Green Coloring",
+    "hex": "#00FF00",
+    "rgb": [
+      0,
+      255,
+      0
+    ]
+  },
+  {
+    "id": 164,
+    "name": "Mint Coloring",
+    "hex": "#72FF72",
+    "rgb": [
+      114,
+      255,
+      114
+    ]
+  },
+  {
+    "id": 165,
+    "name": "Pistachio Coloring",
+    "hex": "#BEFFBE",
+    "rgb": [
+      190,
+      255,
+      190
+    ]
+  },
+  {
+    "id": 166,
+    "name": "Celadon Coloring",
+    "hex": "#8CD88C",
+    "rgb": [
+      140,
+      216,
+      140
+    ]
+  },
+  {
+    "id": 167,
+    "name": "Chateau Coloring",
+    "hex": "#54A554",
+    "rgb": [
+      84,
+      165,
+      84
+    ]
+  },
+  {
+    "id": 168,
+    "name": "Jungle Coloring",
+    "hex": "#003620",
+    "rgb": [
+      0,
+      54,
+      32
+    ]
+  },
+  {
+    "id": 169,
+    "name": "Forest Coloring",
+    "hex": "#006636",
+    "rgb": [
+      0,
+      102,
+      54
+    ]
+  },
+  {
+    "id": 170,
+    "name": "Lagoon Coloring",
+    "hex": "#00B259",
+    "rgb": [
+      0,
+      178,
+      89
+    ]
+  },
+  {
+    "id": 171,
+    "name": "Spring Coloring",
+    "hex": "#00FF7F",
+    "rgb": [
+      0,
+      255,
+      127
+    ]
+  },
+  {
+    "id": 172,
+    "name": "Aquamarine Coloring",
+    "hex": "#72FFB8",
+    "rgb": [
+      114,
+      255,
+      184
+    ]
+  },
+  {
+    "id": 173,
+    "name": "Seafoam Coloring",
+    "hex": "#BEFFDE",
+    "rgb": [
+      190,
+      255,
+      222
+    ]
+  },
+  {
+    "id": 174,
+    "name": "Turquoise Coloring",
+    "hex": "#8CD8B2",
+    "rgb": [
+      140,
+      216,
+      178
+    ]
+  },
+  {
+    "id": 175,
+    "name": "Shamrock Coloring",
+    "hex": "#54A57B",
+    "rgb": [
+      84,
+      165,
+      123
+    ]
+  },
+  {
+    "id": 176,
+    "name": "Mariana Coloring",
+    "hex": "#003636",
+    "rgb": [
+      0,
+      54,
+      54
+    ]
+  },
+  {
+    "id": 177,
+    "name": "Skobeloff Coloring",
+    "hex": "#006666",
+    "rgb": [
+      0,
+      102,
+      102
+    ]
+  },
+  {
+    "id": 178,
+    "name": "Teal Coloring",
+    "hex": "#00B2B2",
+    "rgb": [
+      0,
+      178,
+      178
+    ]
+  },
+  {
+    "id": 179,
+    "name": "Cyan Coloring",
+    "hex": "#00FFFF",
+    "rgb": [
+      0,
+      255,
+      255
+    ]
+  },
+  {
+    "id": 180,
+    "name": "Electricity Coloring",
+    "hex": "#72FFFF",
+    "rgb": [
+      114,
+      255,
+      255
+    ]
+  },
+  {
+    "id": 181,
+    "name": "Celeste Coloring",
+    "hex": "#BEFFFF",
+    "rgb": [
+      190,
+      255,
+      255
+    ]
+  },
+  {
+    "id": 182,
+    "name": "Crystal Coloring",
+    "hex": "#8CD8D8",
+    "rgb": [
+      140,
+      216,
+      216
+    ]
+  },
+  {
+    "id": 183,
+    "name": "Ocean Coloring",
+    "hex": "#54A5A5",
+    "rgb": [
+      84,
+      165,
+      165
+    ]
+  },
+  {
+    "id": 184,
+    "name": "Cetecean Coloring",
+    "hex": "#002036",
+    "rgb": [
+      0,
+      32,
+      54
+    ]
+  },
+  {
+    "id": 185,
+    "name": "Prussian Coloring",
+    "hex": "#003666",
+    "rgb": [
+      0,
+      54,
+      102
+    ]
+  },
+  {
+    "id": 186,
+    "name": "Sapphire Coloring",
+    "hex": "#0059B2",
+    "rgb": [
+      0,
+      89,
+      178
+    ]
+  },
+  {
+    "id": 187,
+    "name": "Azure Coloring",
+    "hex": "#007EFF",
+    "rgb": [
+      0,
+      126,
+      255
+    ]
+  },
+  {
+    "id": 188,
+    "name": "Babyblue Coloring",
+    "hex": "#72B8FF",
+    "rgb": [
+      114,
+      184,
+      255
+    ]
+  },
+  {
+    "id": 189,
+    "name": "Cornflower Coloring",
+    "hex": "#BEDEFF",
+    "rgb": [
+      190,
+      222,
+      255
+    ]
+  },
+  {
+    "id": 190,
+    "name": "Overcast Coloring",
+    "hex": "#8BB1D8",
+    "rgb": [
+      139,
+      177,
+      216
+    ]
+  },
+  {
+    "id": 191,
+    "name": "Moonstone Coloring",
+    "hex": "#547BA5",
+    "rgb": [
+      84,
+      123,
+      165
+    ]
+  },
+  {
+    "id": 192,
+    "name": "Midnight Coloring",
+    "hex": "#000036",
+    "rgb": [
+      0,
+      0,
+      54
+    ]
+  },
+  {
+    "id": 193,
+    "name": "Navy Coloring",
+    "hex": "#000066",
+    "rgb": [
+      0,
+      0,
+      102
+    ]
+  },
+  {
+    "id": 194,
+    "name": "Cobalt Coloring",
+    "hex": "#0000B2",
+    "rgb": [
+      0,
+      0,
+      178
+    ]
+  },
+  {
+    "id": 195,
+    "name": "Blue Coloring",
+    "hex": "#0000FF",
+    "rgb": [
+      0,
+      0,
+      255
+    ]
+  },
+  {
+    "id": 196,
+    "name": "Denim Coloring",
+    "hex": "#7272FF",
+    "rgb": [
+      114,
+      114,
+      255
+    ]
+  },
+  {
+    "id": 197,
+    "name": "Ice Coloring",
+    "hex": "#BEBEFF",
+    "rgb": [
+      190,
+      190,
+      255
+    ]
+  },
+  {
+    "id": 198,
+    "name": "Frost Coloring",
+    "hex": "#8B8BD8",
+    "rgb": [
+      139,
+      139,
+      216
+    ]
+  },
+  {
+    "id": 199,
+    "name": "Deepfreeze Coloring",
+    "hex": "#5454A5",
+    "rgb": [
+      84,
+      84,
+      165
+    ]
+  },
+  {
+    "id": 200,
+    "name": "Twilight Coloring",
+    "hex": "#1F0036",
+    "rgb": [
+      31,
+      0,
+      54
+    ]
+  },
+  {
+    "id": 201,
+    "name": "Eminence Coloring",
+    "hex": "#360066",
+    "rgb": [
+      54,
+      0,
+      102
+    ]
+  },
+  {
+    "id": 202,
+    "name": "Indigo Coloring",
+    "hex": "#5900B2",
+    "rgb": [
+      89,
+      0,
+      178
+    ]
+  },
+  {
+    "id": 203,
+    "name": "Violet Coloring",
+    "hex": "#7F00FF",
+    "rgb": [
+      127,
+      0,
+      255
+    ]
+  },
+  {
+    "id": 204,
+    "name": "Lilac Coloring",
+    "hex": "#B872FF",
+    "rgb": [
+      184,
+      114,
+      255
+    ]
+  },
+  {
+    "id": 205,
+    "name": "Lavender Coloring",
+    "hex": "#DEBEFF",
+    "rgb": [
+      222,
+      190,
+      255
+    ]
+  },
+  {
+    "id": 206,
+    "name": "Mauve Coloring",
+    "hex": "#B28CD8",
+    "rgb": [
+      178,
+      140,
+      216
+    ]
+  },
+  {
+    "id": 207,
+    "name": "Royalty Coloring",
+    "hex": "#7B54A5",
+    "rgb": [
+      123,
+      84,
+      165
+    ]
+  },
+  {
+    "id": 208,
+    "name": "Eggplant Coloring",
+    "hex": "#360036",
+    "rgb": [
+      54,
+      0,
+      54
+    ]
+  },
+  {
+    "id": 209,
+    "name": "Plum Coloring",
+    "hex": "#660066",
+    "rgb": [
+      102,
+      0,
+      102
+    ]
+  },
+  {
+    "id": 210,
+    "name": "Purple Coloring",
+    "hex": "#B100B2",
+    "rgb": [
+      177,
+      0,
+      178
+    ]
+  },
+  {
+    "id": 211,
+    "name": "Magenta Coloring",
+    "hex": "#FF00FF",
+    "rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  {
+    "id": 212,
+    "name": "Pink Coloring",
+    "hex": "#FF72FF",
+    "rgb": [
+      255,
+      114,
+      255
+    ]
+  },
+  {
+    "id": 213,
+    "name": "Cottoncandy Coloring",
+    "hex": "#FFBEFF",
+    "rgb": [
+      255,
+      190,
+      255
+    ]
+  },
+  {
+    "id": 214,
+    "name": "Orchid Coloring",
+    "hex": "#D88CD8",
+    "rgb": [
+      216,
+      140,
+      216
+    ]
+  },
+  {
+    "id": 215,
+    "name": "Bruise Coloring",
+    "hex": "#A554A5",
+    "rgb": [
+      165,
+      84,
+      165
+    ]
+  },
+  {
+    "id": 216,
+    "name": "Raisin Coloring",
+    "hex": "#36001F",
+    "rgb": [
+      54,
+      0,
+      31
+    ]
+  },
+  {
+    "id": 217,
+    "name": "Tyrian Coloring",
+    "hex": "#660036",
+    "rgb": [
+      102,
+      0,
+      54
+    ]
+  },
+  {
+    "id": 218,
+    "name": "Lust Coloring",
+    "hex": "#B20059",
+    "rgb": [
+      178,
+      0,
+      89
+    ]
+  },
+  {
+    "id": 219,
+    "name": "Fuschia Coloring",
+    "hex": "#FF007E",
+    "rgb": [
+      255,
+      0,
+      126
+    ]
+  },
+  {
+    "id": 220,
+    "name": "Flamingo Coloring",
+    "hex": "#FF72B8",
+    "rgb": [
+      255,
+      114,
+      184
+    ]
+  },
+  {
+    "id": 221,
+    "name": "Valentine Coloring",
+    "hex": "#FFBEDE",
+    "rgb": [
+      255,
+      190,
+      222
+    ]
+  },
+  {
+    "id": 222,
+    "name": "Kobi Coloring",
+    "hex": "#D88CB2",
+    "rgb": [
+      216,
+      140,
+      178
+    ]
+  },
+  {
+    "id": 223,
+    "name": "Rouge Coloring",
+    "hex": "#A5547B",
+    "rgb": [
+      165,
+      84,
+      123
+    ]
+  },
+  {
+    "id": 224,
+    "name": "Black Coloring",
+    "hex": "#1F1F1F",
+    "rgb": [
+      31,
+      31,
+      31
+    ]
+  },
+  {
+    "id": 225,
+    "name": "Shadow Coloring",
+    "hex": "#363636",
+    "rgb": [
+      54,
+      54,
+      54
+    ]
+  },
+  {
+    "id": 226,
+    "name": "Charcoal Coloring",
+    "hex": "#4E4E4E",
+    "rgb": [
+      78,
+      78,
+      78
+    ]
+  },
+  {
+    "id": 227,
+    "name": "Gunmetal Coloring",
+    "hex": "#666666",
+    "rgb": [
+      102,
+      102,
+      102
+    ]
+  },
+  {
+    "id": 228,
+    "name": "Slate Coloring",
+    "hex": "#7F7F7F",
+    "rgb": [
+      127,
+      127,
+      127
+    ]
+  },
+  {
+    "id": 229,
+    "name": "Steel Coloring",
+    "hex": "#989898",
+    "rgb": [
+      152,
+      152,
+      152
+    ]
+  },
+  {
+    "id": 230,
+    "name": "Grey Coloring",
+    "hex": "#B2B2B2",
+    "rgb": [
+      178,
+      178,
+      178
+    ]
+  },
+  {
+    "id": 231,
+    "name": "Silver Coloring",
+    "hex": "#CBCBCB",
+    "rgb": [
+      203,
+      203,
+      203
+    ]
+  },
+  {
+    "id": 232,
+    "name": "Wisp Coloring",
+    "hex": "#E6E6E6",
+    "rgb": [
+      230,
+      230,
+      230
+    ]
+  },
+  {
+    "id": 233,
+    "name": "White Coloring",
+    "hex": "#FFFFFF",
+    "rgb": [
+      255,
+      255,
+      255
+    ]
+  },
+  {
+    "id": 234,
+    "name": "Mud Coloring",
+    "hex": "#423726",
+    "rgb": [
+      66,
+      55,
+      38
+    ]
+  },
+  {
+    "id": 235,
+    "name": "Bark Coloring",
+    "hex": "#594828",
+    "rgb": [
+      89,
+      72,
+      40
+    ]
+  },
+  {
+    "id": 236,
+    "name": "Brown Coloring",
+    "hex": "#7F6430",
+    "rgb": [
+      127,
+      100,
+      48
+    ]
+  },
+  {
+    "id": 237,
+    "name": "Leather Coloring",
+    "hex": "#98813F",
+    "rgb": [
+      152,
+      129,
+      63
+    ]
+  },
+  {
+    "id": 238,
+    "name": "Camel Coloring",
+    "hex": "#B29B59",
+    "rgb": [
+      178,
+      155,
+      89
+    ]
+  },
+  {
+    "id": 239,
+    "name": "Tan Coloring",
+    "hex": "#CBB166",
+    "rgb": [
+      203,
+      177,
+      102
+    ]
+  },
+  {
+    "id": 240,
+    "name": "Sand Coloring",
+    "hex": "#E6C872",
+    "rgb": [
+      230,
+      200,
+      114
+    ]
+  },
+  {
+    "id": 241,
+    "name": "Parchment Coloring",
+    "hex": "#FFEFBE",
+    "rgb": [
+      255,
+      239,
+      190
+    ]
+  },
+  {
+    "id": 242,
+    "name": "Cream Coloring",
+    "hex": "#F5F5DB",
+    "rgb": [
+      245,
+      245,
+      219
+    ]
+  },
+  {
+    "id": 243,
+    "name": "Brick Coloring",
+    "hex": "#98452A",
+    "rgb": [
+      152,
+      69,
+      42
+    ]
+  },
+  {
+    "id": 244,
+    "name": "Tangerine Coloring",
+    "hex": "#FFA328",
+    "rgb": [
+      255,
+      163,
+      40
+    ]
+  },
+  {
+    "id": 245,
+    "name": "Gold Coloring",
+    "hex": "#FFBF00",
+    "rgb": [
+      255,
+      191,
+      0
+    ]
+  },
+  {
+    "id": 246,
+    "name": "Mustard Coloring",
+    "hex": "#F0F035",
+    "rgb": [
+      240,
+      240,
+      53
+    ]
+  },
+  {
+    "id": 247,
+    "name": "Craggy-Dew Coloring",
+    "hex": "#B2E919",
+    "rgb": [
+      178,
+      233,
+      25
+    ]
+  },
+  {
+    "id": 248,
+    "name": "Grass Coloring",
+    "hex": "#277233",
+    "rgb": [
+      39,
+      114,
+      51
+    ]
+  },
+  {
+    "id": 249,
+    "name": "Stream Coloring",
+    "hex": "#2EC5B5",
+    "rgb": [
+      46,
+      197,
+      181
+    ]
+  },
+  {
+    "id": 250,
+    "name": "Marine Coloring",
+    "hex": "#007088",
+    "rgb": [
+      0,
+      112,
+      136
+    ]
+  },
+  {
+    "id": 251,
+    "name": "Haze Coloring",
+    "hex": "#545871",
+    "rgb": [
+      84,
+      88,
+      113
+    ]
+  },
+  {
+    "id": 252,
+    "name": "Dusk Coloring",
+    "hex": "#8E4FA4",
+    "rgb": [
+      142,
+      79,
+      164
+    ]
+  },
+  {
+    "id": 253,
+    "name": "Thistle Coloring",
+    "hex": "#E6C2DC",
+    "rgb": [
+      230,
+      194,
+      220
+    ]
+  },
+  {
+    "id": 254,
+    "name": "Bubblegum Coloring",
+    "hex": "#FFBECE",
+    "rgb": [
+      255,
+      190,
+      206
+    ]
+  }
+]
