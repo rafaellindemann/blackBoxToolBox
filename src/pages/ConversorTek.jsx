@@ -26,16 +26,16 @@ export default function ConversorTek() {
   return (
     <div className="conversor-container">
       <h1>
-        Conversor de Tek
+        Tek Converter
         {/* <button className="btn-config" onClick={() => alert("Configuração movida para outro lugar.")}>
           <FaCog />
         </button> */}
       </h1>
 
       <section className="ferramenta">
-        <h2>💲 Quantos itens preciso para pagar X Tek? 💲</h2>
+        <h2>💲 How many items do I need to pay X Tek? 💲</h2>
         <label>
-          Valor em Tek:
+          Tek value:
           <input
             className="input-number"
             type="number"
@@ -47,8 +47,8 @@ export default function ConversorTek() {
           <thead>
             <tr>
               <th>Item</th>
-              <th>Cotação (por 100 Tek)</th>
-              <th>Quantidade necessária</th>
+              <th>Rate (per 100 Tek)</th>
+              <th>Required quantity</th>
             </tr>
           </thead>
           <tbody>

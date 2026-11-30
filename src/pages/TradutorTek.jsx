@@ -35,10 +35,10 @@ export default function TradutorTek() {
 
   return (
     <div className="conversor-container">
-      <h1>Conversor Direto</h1>
+      <h1>Direct Converter</h1>
 
       <section className="ferramenta">
-        <h2>💱 Conversor direto entre unidades</h2>
+        <h2>💱 Convert directly between units</h2>
         <div className="conversor-direto">
           <select className="select-unidade" value={entrada} onChange={(e) => setEntrada(e.target.value)}>
             {itensVisiveis.map((item) => (

@@ -140,44 +140,42 @@ export default function Tekgrams() {
         <div>
           <h1>⚙️ Tekgrams</h1>
           <p>
-            Clique em um boss para trazê-lo para a primeira coluna e os Tekgrams
-            dele para cima. Clique em um Tekgram para trazê-lo para a primeira linha
-            e os bosses que o liberam para a esquerda.
+            Select a boss to move it to the first column and its Tekgrams to the top. Select a Tekgram to move it to the first row and its bosses to the left.
           </p>
         </div>
         <a href={SOURCE_URL} target="_blank" rel="noreferrer" className="tekgrams-source">
-          Fonte: ARK Wiki ↗
+          Source: ARK Wiki ↗
         </a>
       </header>
 
       <section className="tekgrams-toolbar">
         <label>
-          <span>Buscar Tekgram</span>
+          <span>Search Tekgram</span>
           <input
             value={filtroTekgram}
             onChange={(e) => setFiltroTekgram(e.target.value)}
-            placeholder="Ex.: Tek Teleporter"
+            placeholder="e.g. Tek Teleporter"
           />
         </label>
 
         <label>
-          <span>Buscar Boss</span>
+          <span>Search boss</span>
           <input
             value={filtroBoss}
             onChange={(e) => setFiltroBoss(e.target.value)}
-            placeholder="Ex.: Dragon"
+            placeholder="e.g. Dragon"
           />
         </label>
 
         <div className="tekgrams-selection-summary">
           <div>
-            <span>Boss selecionado</span>
+            <span>Selected boss</span>
             <strong>
               {TEKGRAM_BOSSES.find((boss) => boss.id === bossSelecionado)?.name || "—"}
             </strong>
           </div>
           <div>
-            <span>Tekgram selecionado</span>
+            <span>Selected Tekgram</span>
             <strong>
               {TEKGRAMS.find((tekgram) => tekgram.id === tekgramSelecionado)?.name || "—"}
             </strong>
@@ -190,7 +188,7 @@ export default function Tekgrams() {
           onClick={resetarOrdenacao}
           disabled={!bossSelecionado && !tekgramSelecionado}
         >
-          ↺ Restaurar ordem
+          ↺ Reset order
         </button>
       </section>
 
@@ -215,17 +213,17 @@ export default function Tekgrams() {
                       {compactado ? (
                         <button type="button" className="boss-expand-btn"
                           onClick={() => alternarCompactacaoBoss(boss.id)}
-                          title={`Expandir ${boss.name}`} aria-label={`Expandir ${boss.name}`}>+</button>
+                          title={`Expand ${boss.name}`} aria-label={`Expand ${boss.name}`}>+</button>
                       ) : (
                         <div className="boss-head-content">
                           <button type="button" className="boss-name-btn"
                             onClick={() => selecionarBoss(boss.id)}
-                            title={`Trazer ${boss.name} para a primeira coluna e priorizar seus Tekgrams`}>
+                            title={`Move ${boss.name} to the first column and prioritize its Tekgrams`}>
                             {boss.name}
                           </button>
                           <button type="button" className="boss-collapse-btn"
                             onClick={() => alternarCompactacaoBoss(boss.id)}
-                            title={`Compactar ${boss.name}`} aria-label={`Compactar ${boss.name}`}>−</button>
+                            title={`Collapse ${boss.name}`} aria-label={`Collapse ${boss.name}`}>−</button>
                         </div>
                       )}
                     </th>
@@ -242,7 +240,7 @@ export default function Tekgrams() {
               </tr>
 
               <tr className="meta-row required-row">
-                <th className="sticky-name">Nível exigido</th>
+                <th className="sticky-name">Required level</th>
                 {colunasOrdenadas.map((coluna) => (
                   <td key={coluna.id}>{coluna.requiredLevel || "—"}</td>
                 ))}
@@ -265,7 +263,7 @@ export default function Tekgrams() {
                       <button
                         type="button"
                         onClick={() => selecionarTekgram(tekgram.id)}
-                        title={`Trazer ${tekgram.name} para a primeira linha e priorizar seus bosses`}
+                        title={`Move ${tekgram.name} to the first row and prioritize its bosses`}
                       >
                         {tekgram.name}
                       </button>
@@ -295,14 +293,12 @@ export default function Tekgrams() {
         </div>
 
         {tekgramsOrdenados.length === 0 && (
-          <div className="tekgrams-empty">Nenhum Tekgram encontrado.</div>
+          <div className="tekgrams-empty">No Tekgrams found.</div>
         )}
       </section>
 
       <p className="tekgrams-note">
-        Dificuldades maiores de um mesmo boss também concedem os Tekgrams das
-        dificuldades anteriores. Use − para compactar um boss em uma única coluna
-        Alpha e + para expandi-lo novamente.
+        Higher boss difficulties also unlock Tekgrams from lower difficulties. Use − to collapse a boss into one Alpha column and + to expand it again.
       </p>
     </div>
   );

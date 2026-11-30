@@ -3,22 +3,21 @@ import { v4 as uuidv4 } from "uuid";
 import "./StatusMix.css";
 
 const STORAGE_KEY = "statusMixState";
-const GITHUB_SAVE_URL = "https://raw.githubusercontent.com/rafaellindemann/blackBoxToolBox/main/src/data/statusMix.json";
 
 const STATUS = [
-  { key: "vida", label: "Vida" },
-  { key: "dano", label: "Dano" },
-  { key: "estamina", label: "Estamina" },
-  { key: "velocidade", label: "Velocidade" },
-  { key: "peso", label: "Peso" },
-  { key: "oxigenio", label: "Oxigênio" },
-  { key: "comida", label: "Comida" },
+  { key: "vida", label: "Health" },
+  { key: "dano", label: "Melee" },
+  { key: "estamina", label: "Stamina" },
+  { key: "velocidade", label: "Speed" },
+  { key: "peso", label: "Weight" },
+  { key: "oxigenio", label: "Oxygen" },
+  { key: "comida", label: "Food" },
 ];
 
 const FORM_VAZIO = {
   especie: "",
   nome: "",
-  genero: "Macho",
+  genero: "Male",
   vida: "",
   dano: "",
   estamina: "",
@@ -37,8 +36,8 @@ const normalizarNumero = (valor) => {
 const formatarStatus = (valor) => {
   if (valor === null || valor === undefined) return "—";
   return Number.isInteger(valor)
-    ? valor.toLocaleString("pt-BR")
-    : valor.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+    ? valor.toLocaleString("en-US")
+    : valor.toLocaleString("en-US", { maximumFractionDigits: 2 });
 };
 
 const calcularNivel = (dino) =>
@@ -76,7 +75,7 @@ export default function StatusMix() {
       setEspecieFiltro(primeira);
       setForm((prev) => ({ ...prev, especie: especiesSalvas[0] || "" }));
     } catch {
-      console.warn("Não foi possível carregar os dados do Status Mix.");
+      console.warn("Could not load Status Mix data.");
     } finally {
       setCarregamentoInicialConcluido(true);
     }
@@ -172,7 +171,7 @@ export default function StatusMix() {
   const formatarData = (data) => {
     if (!data) return "—";
     const parsed = new Date(data);
-    return Number.isNaN(parsed.getTime()) ? "—" : parsed.toLocaleString("pt-BR");
+    return Number.isNaN(parsed.getTime()) ? "—" : parsed.toLocaleString("en-US");
   };
 
   const limparForm = (especie = form.especie) => {
@@ -182,7 +181,7 @@ export default function StatusMix() {
 
   const salvarDino = () => {
     if (!form.especie || !form.nome.trim()) {
-      alert("Informe a espécie e o nome do dino.");
+      alert("Enter the species and dino name.");
       return;
     }
 
@@ -191,7 +190,7 @@ export default function StatusMix() {
     );
 
     if (statsInvalidos) {
-      alert("Preencha os 7 status com valores numéricos.");
+      alert("Enter numeric values for all seven stats.");
       return;
     }
 
@@ -232,7 +231,7 @@ export default function StatusMix() {
   };
 
   const excluirDino = (id) => {
-    if (!confirm("Excluir este dino do Status Mix?")) return;
+    if (!confirm("Delete this dino from Status Mix?")) return;
     setDinos((prev) => prev.filter((dino) => dino.id !== id));
     marcarAlteracao();
     if (editandoId === id) limparForm();
@@ -247,12 +246,12 @@ export default function StatusMix() {
     );
 
     if (jaExiste) {
-      alert("Essa espécie já está cadastrada.");
+      alert("This species already exists.");
       return;
     }
 
     const novasEspecies = [...especies, nome].sort((a, b) =>
-      a.localeCompare(b, "pt-BR")
+      a.localeCompare(b, "en-US")
     );
 
     setEspecies(novasEspecies);
@@ -268,11 +267,11 @@ export default function StatusMix() {
     const temDinos = dinos.some((dino) => dino.especie === especieFiltro);
 
     if (temDinos) {
-      alert("Exclua os dinos desta espécie antes de remover a espécie.");
+      alert("Delete the dinos of this species first.");
       return;
     }
 
-    if (!confirm(`Remover a espécie ${especieFiltro}?`)) return;
+    if (!confirm(`Remove species ${especieFiltro}?`)) return;
 
     const novas = especies.filter((especie) => especie !== especieFiltro);
     setEspecies(novas);
@@ -299,25 +298,21 @@ export default function StatusMix() {
       setVersaoSave(novaVersao);
       setDataSaveCarregado(agora);
       setDataUltimaAlteracao(null);
-      alert(`JSON v${novaVersao} do Status Mix copiado para a área de transferência!`);
+      alert(`JSON v${novaVersao} Status Mix copied to clipboard!`);
     } catch {
-      alert("Não foi possível acessar a área de transferência. Verifique a permissão do navegador.");
+      alert("Clipboard access failed. Check browser permissions.");
     }
   };
 
-  function levarProGithub() {
-    window.open("https://github.com/rafaellindemann/blackBoxToolBox/edit/main/src/data/statusMix.json", "_blank");
-  }
-
   const aplicarDadosImportados = (dados, origem = "JSON") => {
-    if (!dados || !Array.isArray(dados.especies) || !Array.isArray(dados.dinos)) throw new Error("Formato inválido");
+    if (!dados || !Array.isArray(dados.especies) || !Array.isArray(dados.dinos)) throw new Error("Invalid format");
     const especiesImportadas = dados.especies.filter((e) => typeof e === "string" && e.trim()).map((e) => e.trim());
     const dinosImportados = dados.dinos.map((dino) => {
-      if (!dino || typeof dino !== "object" || typeof dino.especie !== "string" || typeof dino.nome !== "string") throw new Error("Dino inválido");
-      const stats = STATUS.reduce((acc, { key }) => { const valor = normalizarNumero(dino[key]); if (valor === null) throw new Error(`Status inválido: ${key}`); acc[key] = valor; return acc; }, {});
-      return { ...dino, id: dino.id || uuidv4(), especie: dino.especie.trim(), nome: dino.nome.trim(), genero: dino.genero === "Fêmea" ? "Fêmea" : "Macho", ...stats, nivel: calcularNivel(stats) };
+      if (!dino || typeof dino !== "object" || typeof dino.especie !== "string" || typeof dino.nome !== "string") throw new Error("Invalid dino");
+      const stats = STATUS.reduce((acc, { key }) => { const valor = normalizarNumero(dino[key]); if (valor === null) throw new Error(`Invalid stat: ${key}`); acc[key] = valor; return acc; }, {});
+      return { ...dino, id: dino.id || uuidv4(), especie: dino.especie.trim(), nome: dino.nome.trim(), genero: dino.genero === "Female" ? "Female" : "Male", ...stats, nivel: calcularNivel(stats) };
     });
-    const especiesFinais = [...new Set([...especiesImportadas, ...dinosImportados.map((d) => d.especie)])].sort((a,b) => a.localeCompare(b,"pt-BR"));
+    const especiesFinais = [...new Set([...especiesImportadas, ...dinosImportados.map((d) => d.especie)])].sort((a,b) => a.localeCompare(b,"en-US"));
     const filtroImportado = typeof dados.especieFiltro === "string" && especiesFinais.includes(dados.especieFiltro) ? dados.especieFiltro : especiesFinais[0] || "";
     const versaoImportada = Number.isInteger(dados.versao) && dados.versao >= 0 ? dados.versao : 0;
     setConfirmacaoImportacao({ origem, especies: especiesFinais, dinos: dinosImportados, especieFiltro: filtroImportado, versao: versaoImportada, exportedAt: typeof dados.exportedAt === "string" ? dados.exportedAt : null });
@@ -334,22 +329,9 @@ export default function StatusMix() {
     try {
       const texto = await navigator.clipboard.readText();
       const dados = JSON.parse(texto);
-      aplicarDadosImportados(dados, "área de transferência");
+      aplicarDadosImportados(dados, "clipboard");
     } catch {
-      alert("Não foi possível importar. A área de transferência não contém um JSON válido do Status Mix.");
-    }
-  };
-
-  const carregarJsonGithub = async () => {
-    try {
-      const resposta = await fetch(`${GITHUB_SAVE_URL}?t=${Date.now()}`, { cache: "no-store" });
-      if (!resposta.ok) throw new Error(`GitHub respondeu com status ${resposta.status}`);
-
-      const dados = await resposta.json();
-      aplicarDadosImportados(dados, "GitHub");
-    } catch (erro) {
-      console.error("Erro ao carregar save do GitHub:", erro);
-      alert("Não foi possível carregar o statusMix.json do GitHub.");
+      alert("Import failed. Clipboard does not contain valid Status Mix JSON.");
     }
   };
 
@@ -398,7 +380,7 @@ export default function StatusMix() {
         <div>
           <h1>🧬 Status Mix</h1>
           <p>
-            Cadastre seus dinos e descubra a combinação ideal de stats para cada espécie.
+            Register your dinos and discover the ideal stat combination for each species.
           </p>
         </div>
       </div>
@@ -406,25 +388,25 @@ export default function StatusMix() {
       <section className="statusmix-card cadastro-card">
         <div className="section-title-row">
           <div>
-            <h2>{editandoId ? "Editar Dino" : "Cadastrar Dino"}</h2>
-            <p>Use os valores que você acompanha na sua linhagem.</p>
+            <h2>{editandoId ? "Edit dino" : "Add dino"}</h2>
+            <p>Use the values you track in your breeding line.</p>
           </div>
           {editandoId && (
             <button className="btn-secundario" onClick={() => limparForm()}>
-              Cancelar edição
+              Cancel editing
             </button>
           )}
         </div>
 
         <div className="cadastro-grid cadastro-identidade">
           <label>
-            <span>Espécie</span>
+            <span>Species</span>
             <div className="species-picker">
               <select
                 value={form.especie}
                 onChange={(e) => alterarForm("especie", e.target.value)}
               >
-                <option value="">Selecione...</option>
+                <option value="">Select...</option>
                 {especies.map((especie) => (
                   <option key={especie} value={especie}>
                     {especie}
@@ -434,7 +416,7 @@ export default function StatusMix() {
               <button
                 type="button"
                 className="btn-plus"
-                title="Adicionar espécie"
+                title="Add species"
                 onClick={() => setModalEspecie(true)}
               >
                 +
@@ -443,22 +425,22 @@ export default function StatusMix() {
           </label>
 
           <label>
-            <span>Nome</span>
+            <span>Name</span>
             <input
               value={form.nome}
               onChange={(e) => alterarForm("nome", e.target.value)}
-              placeholder="Ex.: Thor"
+              placeholder="e.g. Thor"
             />
           </label>
 
           <label>
-            <span>Gênero</span>
+            <span>Gender</span>
             <select
               value={form.genero}
               onChange={(e) => alterarForm("genero", e.target.value)}
             >
-              <option>Macho</option>
-              <option>Fêmea</option>
+              <option>Male</option>
+              <option>Female</option>
             </select>
           </label>
         </div>
@@ -480,14 +462,14 @@ export default function StatusMix() {
         </div>
 
         <div className="nivel-preview">
-          <span>Nível calculado</span>
+          <span>Calculated level</span>
           <strong>{nivelForm === null ? "—" : formatarStatus(nivelForm)}</strong>
-          <small>Soma dos 7 status + 1</small>
+          <small>Sum of seven stats + 1</small>
         </div>
 
         <div className="form-actions">
           <button className="btn-principal" onClick={salvarDino}>
-            {editandoId ? "Salvar alterações" : "Adicionar dino"}
+            {editandoId ? "Save changes" : "Add dino"}
           </button>
         </div>
       </section>
@@ -495,15 +477,15 @@ export default function StatusMix() {
       <section className="statusmix-card filtro-card">
         <div className="section-title-row">
           <div>
-            <h2>Mix por espécie</h2>
-            <p>Escolha uma espécie para montar o melhor conjunto disponível.</p>
+            <h2>Mix by species</h2>
+            <p>Choose a species to find the best available combination.</p>
           </div>
           <div className="filter-controls">
             <select
               value={especieFiltro}
               onChange={(e) => setEspecieFiltro(e.target.value)}
             >
-              <option value="">Selecione uma espécie...</option>
+              <option value="">Select a species...</option>
               {especies.map((especie) => (
                 <option key={especie} value={especie}>
                   {especie}
@@ -513,7 +495,7 @@ export default function StatusMix() {
             <button
               className="btn-icone-perigo"
               onClick={removerEspecie}
-              title="Remover espécie vazia"
+              title="Remove empty species"
               disabled={!especieFiltro}
             >
               🗑️
@@ -529,19 +511,19 @@ export default function StatusMix() {
           <section className="statusmix-card perfect-card">
             <div className="perfect-heading">
               <div>
-                <span className="eyebrow">MELHOR COMBINAÇÃO DISPONÍVEL</span>
+                <span className="eyebrow">BEST AVAILABLE COMBINATION</span>
                 <h2>🏆 {especieFiltro} perfeito</h2>
               </div>
               <div className="perfect-count">
-                {dinosFiltrados.length} dino{dinosFiltrados.length !== 1 ? "s" : ""} analisado{dinosFiltrados.length !== 1 ? "s" : ""}
+                {dinosFiltrados.length} dino{dinosFiltrados.length !== 1 ? "s" : ""} analyzed
               </div>
             </div>
 
             <div className="perfect-stats-grid">
               <article className="perfect-stat perfect-level">
-                <span className="perfect-label">Nível</span>
+                <span className="perfect-label">Level</span>
                 <strong>{formatarStatus(nivelPerfeito)}</strong>
-                <small>Soma dos melhores status + 1</small>
+                <small>Sum of best stats + 1</small>
               </article>
               {STATUS.map(({ key, label }) => {
                 const melhor = melhoresStatus[key];
@@ -550,7 +532,7 @@ export default function StatusMix() {
                     <span className="perfect-label">{label}</span>
                     <strong>{formatarStatus(melhor.valor)}</strong>
                     <small title={melhor.dinos.join(", ")}>
-                      {melhor.dinos.length > 0 ? melhor.dinos.join(" • ") : "Sem dado"}
+                      {melhor.dinos.length > 0 ? melhor.dinos.join(" • ") : "No data"}
                     </small>
                   </article>
                 );
@@ -561,8 +543,8 @@ export default function StatusMix() {
           <section className="statusmix-card lista-card">
             <div className="section-title-row">
               <div>
-                <h2>Dinos cadastrados</h2>
-                <p>Stats em destaque são os escolhidos para formar o dino perfeito.</p>
+                <h2>Registered dinos</h2>
+                <p>Highlighted stats contribute to the perfect dino.</p>
               </div>
             </div>
 
@@ -570,13 +552,13 @@ export default function StatusMix() {
               <table className="statusmix-table">
                 <thead>
                   <tr>
-                    <th>Nome</th>
-                    <th>Gênero</th>
-                    <th>Nível</th>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Level</th>
                     {STATUS.map(({ key, label }) => (
                       <th key={key}>{label}</th>
                     ))}
-                    <th>Ações</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -591,7 +573,7 @@ export default function StatusMix() {
                           className={ehMelhorStatus(dino, key) ? "stat-winner" : ""}
                           title={
                             ehMelhorStatus(dino, key)
-                              ? "Este stat entra no dino perfeito"
+                              ? "This stat contributes to the perfect dino"
                               : undefined
                           }
                         >
@@ -603,22 +585,22 @@ export default function StatusMix() {
                         <div className="row-actions">
                           <button
                             onClick={() => moverDino(dino.id, -1)}
-                            title="Mover para cima"
+                            title="Move up"
                             disabled={index === 0}
                           >
                             ↑
                           </button>
                           <button
                             onClick={() => moverDino(dino.id, 1)}
-                            title="Mover para baixo"
+                            title="Move down"
                             disabled={index === dinosFiltrados.length - 1}
                           >
                             ↓
                           </button>
-                          <button onClick={() => editarDino(dino)} title="Editar">
+                          <button onClick={() => editarDino(dino)} title="Edit">
                             ✏️
                           </button>
-                          <button onClick={() => excluirDino(dino.id)} title="Excluir">
+                          <button onClick={() => excluirDino(dino.id)} title="Delete">
                             🗑️
                           </button>
                         </div>
@@ -635,34 +617,34 @@ export default function StatusMix() {
       {especieFiltro && dinosFiltrados.length === 0 && (
         <section className="statusmix-card empty-state">
           <span>🦖</span>
-          <h2>Nenhum dino cadastrado</h2>
-          <p>Cadastre um {especieFiltro} acima para começar a montar o mix.</p>
+          <h2>No dinos yet</h2>
+          <p>Add a {especieFiltro} above to start your mix.</p>
         </section>
       )}
 
       {!especieFiltro && (
         <section className="statusmix-card empty-state">
           <span>🧬</span>
-          <h2>Crie sua primeira espécie</h2>
-          <p>Use o botão + no cadastro para iniciar sua coleção.</p>
+          <h2>Create your first species</h2>
+          <p>Use the + button to start your collection.</p>
         </section>
       )}
 
       {confirmacaoImportacao && (
         <div className="statusmix-modal-backdrop" onMouseDown={() => setConfirmacaoImportacao(null)}>
           <div className="statusmix-modal statusmix-import-modal" onMouseDown={(e) => e.stopPropagation()}>
-            <span className="statusmix-modal-eyebrow">IMPORTAR SAVE</span>
-            <h2>Carregar dados do {confirmacaoImportacao.origem}?</h2>
-            <p>Os dados atuais do Status Mix serão substituídos pelos dados deste save.</p>
+            <span className="statusmix-modal-eyebrow">IMPORT SAVE</span>
+            <h2>Load data from {confirmacaoImportacao.origem}?</h2>
+            <p>Current Status Mix data will be replaced by this save.</p>
             <div className="statusmix-import-summary">
               <div><span>Dinos</span><strong>{confirmacaoImportacao.dinos.length}</strong></div>
-              <div><span>Espécies</span><strong>{confirmacaoImportacao.especies.length}</strong></div>
-              <div><span>Versão</span><strong>v{confirmacaoImportacao.versao}</strong></div>
-              <div><span>Origem</span><strong>{confirmacaoImportacao.origem}</strong></div>
+              <div><span>Species</span><strong>{confirmacaoImportacao.especies.length}</strong></div>
+              <div><span>Version</span><strong>v{confirmacaoImportacao.versao}</strong></div>
+              <div><span>Source</span><strong>{confirmacaoImportacao.origem}</strong></div>
             </div>
             <div className="modal-actions">
-              <button className="btn-secundario" onClick={() => setConfirmacaoImportacao(null)}>Cancelar</button>
-              <button className="btn-principal" onClick={confirmarImportacao}>Carregar dados</button>
+              <button className="btn-secundario" onClick={() => setConfirmacaoImportacao(null)}>Cancel</button>
+              <button className="btn-principal" onClick={confirmarImportacao}>Load data</button>
             </div>
           </div>
         </div>
@@ -671,21 +653,21 @@ export default function StatusMix() {
       {modalEspecie && (
         <div className="statusmix-modal-backdrop" onMouseDown={() => setModalEspecie(false)}>
           <div className="statusmix-modal" onMouseDown={(e) => e.stopPropagation()}>
-            <h2>Nova espécie</h2>
-            <p>Ela ficará disponível tanto no cadastro quanto no filtro.</p>
+            <h2>New species</h2>
+            <p>It will be available in the form and filter.</p>
             <input
               autoFocus
               value={novaEspecie}
               onChange={(e) => setNovaEspecie(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && adicionarEspecie()}
-              placeholder="Ex.: Rex"
+              placeholder="e.g. Rex"
             />
             <div className="modal-actions">
               <button className="btn-secundario" onClick={() => setModalEspecie(false)}>
-                Cancelar
+                Cancel
               </button>
               <button className="btn-principal" onClick={adicionarEspecie}>
-                Adicionar
+                Add
               </button>
             </div>
           </div>
@@ -695,20 +677,20 @@ export default function StatusMix() {
       <section className="statusmix-card transferencia-card">
         <div className="section-title-row">
           <div>
-            <h2>Importar / Exportar</h2>
-            <p>Copie toda a coleção como JSON ou restaure dados copiados anteriormente.</p>
+            <h2>Import / Export</h2>
+            <p>Copy your collection as JSON or restore previously copied data.</p>
           </div>
           <div className="save-info">
             <div className="save-info-item">
-              <span>Save carregado</span>
+              <span>Loaded save</span>
               <strong>{formatarData(dataSaveCarregado)}</strong>
             </div>
             <div className="save-info-item">
-              <span>Última alteração</span>
+              <span>Last change</span>
               <strong>{formatarData(dataUltimaAlteracao)}</strong>
             </div>
             <div className="save-info-item">
-              <span>Versão</span>
+              <span>Version</span>
               <strong>v{versaoSave}</strong>
             </div>
           </div>
@@ -718,34 +700,20 @@ export default function StatusMix() {
               type="button"
               className="btn-secundario"
               onClick={exportarJsonClipboard}
-              title="Copiar JSON para a área de transferência"
+              title="Copy JSON to clipboard"
             >
-              📋 Exportar JSON
+              📋 Copy JSON
             </button>
             <button
               type="button"
               className="btn-secundario"
               onClick={importarJsonClipboard}
-              title="Importar JSON da área de transferência"
+              title="Import JSON from clipboard"
             >
-              📥 Importar JSON
+              📥 Paste JSON
             </button>
-            <button
-              type="button"
-              className="btn-secundario"
-              onClick={carregarJsonGithub}
-              title="Carregar o statusMix.json publicado no GitHub"
-            >
-              ☁️ Carregar do GitHub
-            </button>
-            <button
-              type="button"
-              className="btn-secundario"
-              onClick={levarProGithub}
-              title="Salvar o statusMix.json lá no GitHub"
-            >
-              📤 Salvar do GitHub
-            </button>
+            
+            
           </div>
         </div>
       </section>

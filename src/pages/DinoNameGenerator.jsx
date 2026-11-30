@@ -62,8 +62,15 @@ export default function DinoNameGenerator() {
     navigator.clipboard.writeText(JSON.stringify(speciesList, null, 2));
   }
 
+  async function pasteStorageFromClipboard() {
+    try {
+      const list = JSON.parse(await navigator.clipboard.readText());
+      if (!Array.isArray(list) || list.some(s => !s || typeof s.name !== 'string' || typeof s.code !== 'string' || !Number.isInteger(s.last) || s.last < 0) || new Set(list.map(s=>s.code)).size !== list.length) throw Error('Invalid species list');
+      if (confirm('Replace the current species list?')) { setSpeciesList(list); setSelectedSpecies(null); }
+    } catch { alert('Invalid JSON or clipboard access denied.'); }
+  }
   function handleDeleteSpecies(code) {
-    if (window.confirm('Tem certeza que deseja remover esta espécie?')) {
+    if (window.confirm('Delete this species?')) {
       setSpeciesList(speciesList.filter(s => s.code !== code));
       if (selectedSpecies && selectedSpecies.code === code) {
         setSelectedSpecies(null);
@@ -78,10 +85,10 @@ export default function DinoNameGenerator() {
 
   return (
     <div className="generator dark-theme">
-      <h2>Gerador de Nomes para Dinossauros</h2>
+      <h2>Dino Name Generator</h2>
       <div className="columns">
         <div className="column">
-          <label>Espécies Cadastradas:</label>
+          <label>Registered species:</label>
           {speciesList.map(s => (
             <div key={s.code} className="species-item">
               <label>
@@ -117,7 +124,7 @@ export default function DinoNameGenerator() {
         </div>
 
         <div className="column">
-          <label>Sequencial:</label>
+          <label>Sequence:</label>
           <input
             type="number"
             className="input-number"
@@ -128,7 +135,7 @@ export default function DinoNameGenerator() {
         </div>
 
         <div className="column">
-          <label>Sexo:</label>
+          <label>Sex:</label>
           <input
             type="text"
             className="input-text"
@@ -139,24 +146,25 @@ export default function DinoNameGenerator() {
         </div>
 
         <div className="column">
-          <label>% de Imprint:</label>
+          <label>Imprint %:</label>
           <input type="number" className="input-number" value={imprint} onChange={e => setImprint(e.target.value)} />
         </div>
 
         <div className="column">
-          <label>Imprintador:</label>
+          <label>Imprinter:</label>
           <input type="text" className="input-text" value={imprinter} onChange={e => setImprinter(e.target.value)} />
         </div>
 
         <div className="column">
-          <label>Texto Livre:</label>
-          <input type="text" className="input-text" placeholder="opcional" value={suffix} onChange={e => setSuffix(e.target.value)} />
+          <label>Suffix:</label>
+          <input type="text" className="input-text" placeholder="optional" value={suffix} onChange={e => setSuffix(e.target.value)} />
         </div>
       </div>
 
-      <button onClick={handleGenerate}>Gerar Nome</button>
-      <button onClick={() => setShowModal(true)}>Cadastrar Espécie</button>
-      <button onClick={copyStorageToClipboard}>Copiar LocalStorage</button>
+      <button onClick={handleGenerate}>Generate name</button>
+      <button onClick={() => setShowModal(true)}>Add species</button>
+      <button onClick={copyStorageToClipboard}>Copy JSON</button>
+      <button onClick={pasteStorageFromClipboard}>Paste JSON</button>
 
       <div className={`generated-name ${generatedName ? 'show' : ''}`} onClick={() => navigator.clipboard.writeText(generatedName)}>
         {generatedName}
@@ -165,17 +173,17 @@ export default function DinoNameGenerator() {
       {showModal && (
         <div className="modal animated">
           <div className="modal-content">
-            <label>Nome da Espécie:
+            <label>Species name:
               <input type="text" className="input-text" value={modalData.name} onChange={e => setModalData({ ...modalData, name: e.target.value })} />
             </label>
-            <label>Código (3 letras):
+            <label>Code (3 letters):
               <input type="text" className="input-text" value={modalData.code} onChange={e => setModalData({ ...modalData, code: e.target.value })} />
             </label>
-            <label>Último Número Usado:
+            <label>Last number used:
               <input type="number" className="input-number" value={modalData.last} onChange={e => setModalData({ ...modalData, last: e.target.value })} />
             </label>
-            <button onClick={handleAddSpecies}>Salvar</button>
-            <button onClick={() => setShowModal(false)}>Fechar</button>
+            <button onClick={handleAddSpecies}>Save</button>
+            <button onClick={() => setShowModal(false)}>Close</button>
           </div>
         </div>
       )}

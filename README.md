@@ -1,10 +1,9 @@
-# Black Box Toolbox 2.0
+# Black Box Toolbox 2.1
 
-Run `npm ci`, then `npm run dev`. Production: `npm run build`.
-Optional Supabase: set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.local.
-Theme: src/styles/theme.css. The SVG navbar logo uses the accent token; the standalone favicon uses the same hex value.
-Tek Tools combines the three existing calculators. Old calculator and imprint routes redirect. Estoque source remains but is not routed.
-Timers use absolute deadlines and a new localStorage key. Sound requires an active browser/audio permission; background/closed-tab alarms are not guaranteed.
-Color Tracker supports native fullscreen and a CSS fallback, with larger touch cells and species selection in fullscreen.
-No migration of legacy saves was attempted. Existing local storage keys for other tools remain unchanged.
-Build and physical device testing pending: npm dependencies were not available in the offline cache.
+Run `npm install` and `npm run dev` on branch `bbtbv2`.
+
+Color Tracker: color families are initialized from the real catalog RGB values, then editable and saved locally. Select swatches and move them to a family, or drag a swatch on desktop. Complete-only filters all enabled regions. Checked matrix cells use the catalog color. Clipboard JSON includes families.
+
+Status Mix and Decay Timers use localStorage and clipboard JSON only. Cloud and GitHub actions are removed. Old personal JSON backups are excluded from this archive; remove them from your working tree if still present. The suspended inventory source remains. Supabase dependency/client remains dormant for future development.
+
+Validation: catalog classification tested with Node; browser/build testing still required.
