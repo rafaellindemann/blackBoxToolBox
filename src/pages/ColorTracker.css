@@ -400,3 +400,48 @@
     outline-offset: -2px;
   }
 }
+
+
+/* Quick Add */
+.ct-quick-dialog {
+  width: min(420px, 100%);
+}
+.ct-quick-dialog form {
+  display: grid;
+  gap: 10px;
+}
+.ct-quick-dialog input {
+  width: 100%;
+  font-size: 1.25rem;
+  min-height: 44px;
+}
+.ct-quick-feedback {
+  min-height: 48px;
+}
+.ct-quick-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+}
+.ct-quick-swatch {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-inactive);
+  border-radius: 4px;
+}
+.ct-quick-new {
+  color: var(--color-success);
+}
+.ct-quick-complete, .ct-quick-duplicate {
+  color: var(--color-accent);
+}
+.ct-quick-complete {
+  font-weight: bold;
+}
+.ct-quick-error {
+  color: var(--color-danger);
+}

@@ -67,6 +67,11 @@ export default function ColorTracker() {
     });
     const [data, setData] = useState(initial.data), [selected, select] = useState(initial.data.species[0]?.id), [collapsed, collapse] = useState(() => window.innerWidth < 800), [query, setQuery] = useState(''), [mode, setMode] = useState('matrix'), [region, setRegion] = useState(0), [focus, setFocus] = useState(false), [size, setSize] = useState({ w: 1200, h: 750 }), [modal, setModal] = useState(null), [notice, setNotice] = useState(initial.error), [busy, setBusy] = useState(false);
     const [familyManager, setFamilyManager] = useState(false), [family, setFamily] = useState(""), [sort, setSort] = useState("id"), [completeOnly, setCompleteOnly] = useState(false), [checks, setChecks] = useState(true);
+    const [quickOpen, setQuickOpen] = useState(false);
+    const [quickValue, setQuickValue] = useState('');
+    const [quickFeedback, setQuickFeedback] = useState(null);
+    const quickInput = useRef(null);
+    const quickButton = useRef(null);
     const area = useRef(null), grid = useRef(null), dirty = useRef(false);
     const s = data.species.find(x => x.id === selected) || data.species[0];
     const active = s?.regions.includes(region) ? region : s?.regions[0];
@@ -118,6 +123,63 @@ export default function ColorTracker() {
                 return { ...x, marks: [...m] };
             }) }));
     }
+    function openQuickAdd() {
+        setQuickValue('');
+        setQuickFeedback(null);
+        setQuickOpen(true);
+    }
+
+    function closeQuickAdd() {
+        setQuickOpen(false);
+        quickButton.current?.focus();
+    }
+
+    function addQuickColor(event) {
+        event.preventDefault();
+        if (!s || busy) return;
+
+        const match = quickValue.trim().match(/^(\d+)\s+(\d+)$/);
+        const feedback = (type, message, color = null) => {
+            setQuickFeedback({ type, message, color });
+            quickInput.current?.focus();
+            quickInput.current?.select();
+        };
+
+        if (!match) {
+            feedback('error', 'Enter a color ID and region, e.g. 79 2.');
+            return;
+        }
+
+        const colorId = Number(match[1]);
+        const regionId = Number(match[2]);
+        const color = colors.find(item => item.id === colorId);
+        if (!color) {
+            feedback('error', 'Invalid color ID.');
+            return;
+        }
+        if (!s.regions.includes(regionId)) {
+            feedback('error', 'This region is not enabled for this species.', color);
+            return;
+        }
+
+        const key = `${regionId}:${colorId}`;
+        if (marks.has(key)) {
+            feedback('duplicate', `[${key}] — Already collected.`, color);
+            return;
+        }
+
+        const completed = s.regions.every(r => r === regionId || marks.has(`${r}:${colorId}`));
+        update(d => ({
+            ...d,
+            species: d.species.map(item => item.id === s.id
+                ? { ...item, marks: [...new Set([...item.marks, key])] }
+                : item)
+        }));
+        setQuickValue('');
+        feedback(completed ? 'complete' : 'new',
+            `[${key}] — ${completed ? 'Color completed!' : 'New color/region collected!'}`, color);
+    }
+
     function edit(x) { setModal({ kind: 'edit', id: x?.id, name: x?.name || '', regions: x?.regions || [0, 1, 2, 3, 4, 5] }); }
     function saveSpecies() {
         const name = modal.name.trim();
@@ -244,6 +306,9 @@ export default function ColorTracker() {
                             </select>
                             <label><input type="checkbox" checked={completeOnly} onChange={e => setCompleteOnly(e.target.checked)}/> Complete only</label>
                             <label><input type="checkbox" checked={checks} onChange={e => setChecks(e.target.checked)}/> Show checkmarks</label>
+                            <button ref={quickButton} disabled={busy} onClick={openQuickAdd}>
+                                + Quick Add
+                            </button>
                             <span className="ct-spacer"/>
                             <button className={mode === 'matrix' ? 'ct-active' : ''} onClick={() => setMode('matrix')}>Matrix</button>
                             <button className={mode === 'region' ? 'ct-active' : ''} onClick={() => setMode('region')}>By region</button>
@@ -292,6 +357,54 @@ export default function ColorTracker() {
                         <h2>No species yet</h2>
                         <button onClick={() => edit()}>+ Add species</button>
                     </div>}
+                    {quickOpen && s && (
+                        <div className="ct-overlay" onMouseDown={closeQuickAdd}>
+                            <section
+                                role="dialog"
+                                aria-modal="true"
+                                aria-labelledby="ct-quick-title"
+                                className="ct-dialog ct-quick-dialog"
+                                onMouseDown={event => event.stopPropagation()}
+                                onKeyDown={event => {
+                                    if (event.key === 'Escape') {
+                                        event.stopPropagation();
+                                        closeQuickAdd();
+                                    }
+                                }}
+                            >
+                                <h2 id="ct-quick-title">Quick Add</h2>
+                                <p>{s.name} · {s.regions.map(r => `R${r}`).join(' · ')}</p>
+                                <form onSubmit={addQuickColor}>
+                                    <label>
+                                        Color ID + region
+                                        <input
+                                            ref={quickInput}
+                                            autoFocus
+                                            autoComplete="off"
+                                            placeholder="79 2"
+                                            value={quickValue}
+                                            onChange={event => setQuickValue(event.target.value)}
+                                        />
+                                    </label>
+                                    <small>Press Enter to add. Example: 79 2 → [2:79].</small>
+                                    <div className="ct-quick-feedback" role="status" aria-live="polite">
+                                        {quickFeedback && (
+                                            <div className={`ct-quick-result ct-quick-${quickFeedback.type}`}>
+                                                {quickFeedback.color && (
+                                                    <span className="ct-quick-swatch" style={{ background: quickFeedback.color.hex }} />
+                                                )}
+                                                <span>{quickFeedback.message}</span>
+                                            </div>
+                                        )}
+                                    </div>
+                                    <footer>
+                                        <button type="button" onClick={closeQuickAdd}>Close</button>
+                                        <button type="submit" className="ct-primary" disabled={busy}>Add</button>
+                                    </footer>
+                                </form>
+                            </section>
+                        </div>
+                    )}
                     {familyManager && <FamilyManager families={families} onChange={value => { update(d => ({ ...d, colorFamilies: value })); setFamily(""); }} onClose={() => setFamilyManager(false)}/>}
                 </main>
             </div>
