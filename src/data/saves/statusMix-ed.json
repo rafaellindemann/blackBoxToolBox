@@ -1,0 +1,67 @@
+{
+  "versao": 14,
+  "exportedAt": "2026-12-09T16:59:29.019Z",
+  "ultimaAlteracao": "2026-12-09T16:59:25.662Z",
+  "especies": [
+    "Rex-ED"
+  ],
+  "dinos": [
+    {
+      "id": "ada66fb7-02a2-4365-83d3-09580bacb382",
+      "especie": "Rex-ED",
+      "nome": "matriz0-m",
+      "genero": "Male",
+      "vida": 52,
+      "dano": 49,
+      "estamina": 52,
+      "velocidade": 0,
+      "peso": 44,
+      "oxigenio": 41,
+      "comida": 45,
+      "nivel": 284
+    },
+    {
+      "id": "fa2e9a06-d332-4ce9-8090-2f7b0a047d68",
+      "especie": "Rex-ED",
+      "nome": "47p",
+      "genero": "Female",
+      "vida": 31,
+      "dano": 35,
+      "estamina": 31,
+      "velocidade": 0,
+      "peso": 47,
+      "oxigenio": 39,
+      "comida": 33,
+      "nivel": 217
+    },
+    {
+      "id": "8eaddb0c-5423-4078-a78f-0bbe59aaa6e3",
+      "especie": "Rex-ED",
+      "nome": "50c",
+      "genero": "Male",
+      "vida": 25,
+      "dano": 27,
+      "estamina": 32,
+      "velocidade": 0,
+      "peso": 41,
+      "oxigenio": 41,
+      "comida": 50,
+      "nivel": 217
+    },
+    {
+      "id": "ae3aa713-0a1e-43e0-924a-44862db7e2ec",
+      "especie": "Rex-ED",
+      "nome": "51o",
+      "genero": "Female",
+      "vida": 45,
+      "dano": 32,
+      "estamina": 29,
+      "velocidade": 0,
+      "peso": 32,
+      "oxigenio": 51,
+      "comida": 27,
+      "nivel": 217
+    }
+  ],
+  "especieFiltro": "Rex-ED"
+}
