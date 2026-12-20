@@ -1,9 +1,10 @@
 {
-  "versao": 14,
-  "exportedAt": "2026-12-09T16:59:29.019Z",
-  "ultimaAlteracao": "2026-12-09T16:59:25.662Z",
+  "versao": 15,
+  "exportedAt": "2026-12-20T20:26:09.028Z",
+  "ultimaAlteracao": "2026-12-20T20:03:48.001Z",
   "especies": [
-    "Rex-ED"
+    "Rex-ED",
+    "Thyla-ED-DT"
   ],
   "dinos": [
     {
@@ -61,7 +62,77 @@
       "oxigenio": 51,
       "comida": 27,
       "nivel": 217
+    },
+    {
+      "id": "62bfff3d-b68a-43d2-8efa-7349e8ab5d7d",
+      "especie": "Thyla-ED-DT",
+      "nome": "thy-000-m-w",
+      "genero": "Male",
+      "vida": 44,
+      "dano": 41,
+      "estamina": 29,
+      "velocidade": 0,
+      "peso": 26,
+      "oxigenio": 41,
+      "comida": 38,
+      "nivel": 220
+    },
+    {
+      "id": "727a2260-6119-4b4e-b518-96388228416b",
+      "especie": "Thyla-ED-DT",
+      "nome": "thy-001-f-w",
+      "genero": "Female",
+      "vida": 37,
+      "dano": 37,
+      "estamina": 30,
+      "velocidade": 0,
+      "peso": 40,
+      "oxigenio": 34,
+      "comida": 35,
+      "nivel": 214
+    },
+    {
+      "id": "ff3b4e56-3ce6-4459-b179-92f6a51d63e4",
+      "especie": "Thyla-ED-DT",
+      "nome": "thy-002-f-w-41p",
+      "genero": "Female",
+      "vida": 38,
+      "dano": 36,
+      "estamina": 29,
+      "velocidade": 0,
+      "peso": 41,
+      "oxigenio": 35,
+      "comida": 34,
+      "nivel": 214
+    },
+    {
+      "id": "181ab696-2956-4f34-8a61-a98d18cfd2a0",
+      "especie": "Thyla-ED-DT",
+      "nome": "thy-003-f-w-32e-vamp",
+      "genero": "Female",
+      "vida": 34,
+      "dano": 31,
+      "estamina": 32,
+      "velocidade": 0,
+      "peso": 33,
+      "oxigenio": 26,
+      "comida": 29,
+      "nivel": 186
+    },
+    {
+      "id": "d6d819ae-165b-4e76-ab2d-70574226f390",
+      "especie": "Thyla-ED-DT",
+      "nome": "thy-004-f-41p",
+      "genero": "Female",
+      "vida": 38,
+      "dano": 36,
+      "estamina": 29,
+      "velocidade": 0,
+      "peso": 41,
+      "oxigenio": 35,
+      "comida": 3,
+      "nivel": 183
     }
   ],
-  "especieFiltro": "Rex-ED"
+  "especieFiltro": "Thyla-ED-DT"
 }
