@@ -1,6 +1,6 @@
 {
-  "versao": 6,
-  "exportedAt": "2026-12-26T23:04:29.306Z",
+  "versao": 7,
+  "exportedAt": "2026-12-26T23:33:11.028Z",
   "bases": [
     {
       "id": "1896167f-fed0-4796-931a-c364a1b29474",
@@ -97,6 +97,14 @@
       "diasPersonalizados": 30,
       "map": "LostColony",
       "ultimaVisita": "2026-12-26T22:15:55.751Z"
+    },
+    {
+      "id": "31888a8d-b20f-4793-ade1-162292b1045b",
+      "nome": "{{ironside main}}",
+      "material": "Metal",
+      "diasPersonalizados": null,
+      "map": "IS-astraeos",
+      "ultimaVisita": "2026-12-26T23:33:01.804Z"
     }
   ]
 }
