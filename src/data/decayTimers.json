@@ -1,70 +1,102 @@
 {
-  "versao": 4,
-  "exportedAt": "2026-10-06T00:34:26.505Z",
+  "versao": 5,
+  "exportedAt": "2026-12-26T22:16:50.858Z",
   "bases": [
     {
       "id": "1896167f-fed0-4796-931a-c364a1b29474",
       "nome": "Astraeos main",
-      "material": "Metal",
-      "map": "astra",
-      "ultimaVisita": "2026-10-05T20:35:37.712Z",
-      "diasPersonalizados": null
+      "material": "Custom",
+      "map": "Astraeos",
+      "ultimaVisita": "2026-12-26T22:07:23.498Z",
+      "diasPersonalizados": 30
     },
     {
-      "id": "9dc7ebab-62e5-4465-b810-d51ec307e972",
-      "nome": "Piscina",
-      "material": "Metal",
-      "map": "astra",
-      "ultimaVisita": "2026-10-05T20:34:59.371Z",
-      "diasPersonalizados": null
+      "id": "c91ae7a3-f6ce-4f53-831b-e08dd07c1b9f",
+      "nome": "Island[Rex]",
+      "material": "Custom",
+      "diasPersonalizados": 30,
+      "map": "TI-B",
+      "ultimaVisita": "2026-12-26T22:05:21.372Z"
     },
     {
-      "id": "c9afbfab-ebc6-4c8c-8e67-1feb2bb72f83",
-      "nome": "Cave castelo",
-      "material": "Metal",
-      "map": "valg",
-      "ultimaVisita": "2026-10-05T20:31:12.121Z",
-      "diasPersonalizados": null
+      "id": "de403043-e2b6-4ce3-9dd8-c8abb49720ca",
+      "nome": "AB-poly",
+      "material": "Custom",
+      "diasPersonalizados": 30,
+      "map": "Aberration",
+      "ultimaVisita": "2026-12-26T22:05:45.434Z"
     },
     {
-      "id": "fce75267-9ab2-4fd1-9875-1144a8e263f8",
-      "nome": "Barraco (tribTerm, gate)",
-      "material": "Metal",
-      "map": "ext",
-      "ultimaVisita": "2026-10-05T20:32:59.197Z",
-      "diasPersonalizados": null
+      "id": "1a5443d7-5a75-4517-a833-0aa943c377a8",
+      "nome": "AB-lago",
+      "material": "Custom",
+      "diasPersonalizados": 30,
+      "map": "Aberration",
+      "ultimaVisita": "2026-12-26T22:05:59.961Z"
     },
     {
-      "id": "30243952-ed94-4d48-8fd1-d9bbe11f5dbc",
-      "nome": "Rag-pirate",
-      "material": "Metal",
-      "diasPersonalizados": null,
-      "map": "rag",
-      "ultimaVisita": "2026-09-29T04:04:42.698Z"
+      "id": "cc725933-e201-4fd7-86a9-07cf46fcb51b",
+      "nome": "DT",
+      "material": "Custom",
+      "diasPersonalizados": 30,
+      "map": "Dragontopia",
+      "ultimaVisita": "2026-12-26T22:07:18.927Z"
     },
     {
-      "id": "5f74a199-18e6-4836-90b0-8b546f7f6be7",
-      "nome": "Barraco scorched",
-      "material": "Metal",
-      "diasPersonalizados": null,
-      "map": "SE",
-      "ultimaVisita": "2026-09-29T04:09:51.153Z"
+      "id": "574ed98f-4cf7-4afd-8d39-1e028d722c8e",
+      "nome": "Cave",
+      "material": "Custom",
+      "diasPersonalizados": 30,
+      "map": "Valguero",
+      "ultimaVisita": "2026-12-26T22:08:03.003Z"
     },
     {
-      "id": "70da1c2e-24a8-40e7-b18d-2184216174b9",
-      "nome": "Ruína",
-      "material": "Metal",
-      "diasPersonalizados": null,
-      "map": "gen1",
-      "ultimaVisita": "2026-10-05T20:23:52.520Z"
+      "id": "d7f6931a-c3f6-4697-b111-621df51426cd",
+      "nome": "Astraeos-tower",
+      "material": "Custom",
+      "diasPersonalizados": 30,
+      "map": "Astraeos",
+      "ultimaVisita": "2026-12-26T22:09:23.531Z"
     },
     {
-      "id": "04b033c0-6202-4769-a7c3-4ab9e1304abf",
-      "nome": "barraco ob vm",
-      "material": "Metal",
-      "diasPersonalizados": null,
-      "map": "TI",
-      "ultimaVisita": "2026-10-05T22:01:34.370Z"
+      "id": "53d0ab3b-3943-4711-ac81-20370bc32cad",
+      "nome": "City",
+      "material": "Custom",
+      "diasPersonalizados": 30,
+      "map": "Extinction",
+      "ultimaVisita": "2026-12-26T22:10:23.890Z"
+    },
+    {
+      "id": "56b4afc8-59cf-4499-9109-55618119d032",
+      "nome": "Vacuum",
+      "material": "Custom",
+      "diasPersonalizados": 30,
+      "map": "TheCenter",
+      "ultimaVisita": "2026-12-26T22:12:27.476Z"
+    },
+    {
+      "id": "49b18286-48c5-4b4b-8674-261da4fdde92",
+      "nome": "Gen1[Enigma]",
+      "material": "Custom",
+      "diasPersonalizados": 30,
+      "map": "Gen1",
+      "ultimaVisita": "2026-12-26T22:14:08.000Z"
+    },
+    {
+      "id": "80dd1c10-20c5-42cc-a032-9cc1f34e0989",
+      "nome": "Cave-rotating",
+      "material": "Custom",
+      "diasPersonalizados": 30,
+      "map": "Bjarnheim",
+      "ultimaVisita": "2026-12-26T22:15:08.554Z"
+    },
+    {
+      "id": "e70fa96f-7d2c-4deb-97cb-c9c04c4d38a1",
+      "nome": "LC[Carcha]",
+      "material": "Custom",
+      "diasPersonalizados": 30,
+      "map": "LostColony",
+      "ultimaVisita": "2026-12-26T22:15:55.751Z"
     }
   ]
 }
