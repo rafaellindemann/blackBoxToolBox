@@ -1,10 +1,11 @@
 {
-  "versao": 15,
-  "exportedAt": "2026-12-20T20:26:09.028Z",
-  "ultimaAlteracao": "2026-12-20T20:03:48.001Z",
+  "versao": 16,
+  "exportedAt": "2026-12-26T15:42:35.336Z",
+  "ultimaAlteracao": "2026-12-26T15:38:11.783Z",
   "especies": [
     "Rex-ED",
-    "Thyla-ED-DT"
+    "Thyla-ED-DT",
+    "Vitryon"
   ],
   "dinos": [
     {
@@ -132,7 +133,91 @@
       "oxigenio": 35,
       "comida": 3,
       "nivel": 183
+    },
+    {
+      "id": "ca10be30-af93-49aa-aa15-3f333659378a",
+      "especie": "Vitryon",
+      "nome": "vt-000-f-w",
+      "genero": "Female",
+      "vida": 40,
+      "dano": 43,
+      "estamina": 41,
+      "velocidade": 0,
+      "peso": 28,
+      "oxigenio": 30,
+      "comida": 38,
+      "nivel": 221
+    },
+    {
+      "id": "f0447438-8f1f-45c4-83ca-360677b66d03",
+      "especie": "Vitryon",
+      "nome": "vt-001-m-w",
+      "genero": "Male",
+      "vida": 35,
+      "dano": 38,
+      "estamina": 34,
+      "velocidade": 0,
+      "peso": 35,
+      "oxigenio": 36,
+      "comida": 38,
+      "nivel": 217
+    },
+    {
+      "id": "5f9ee494-a27f-4b35-82b9-dd9ac562cf93",
+      "especie": "Vitryon",
+      "nome": "vt-002-m-w",
+      "genero": "Male",
+      "vida": 38,
+      "dano": 35,
+      "estamina": 45,
+      "velocidade": 0,
+      "peso": 33,
+      "oxigenio": 34,
+      "comida": 30,
+      "nivel": 216
+    },
+    {
+      "id": "39f4b150-83d8-451b-a94f-a6a7dcc1f3ec",
+      "especie": "Vitryon",
+      "nome": "vt-003-f-w",
+      "genero": "Female",
+      "vida": 41,
+      "dano": 37,
+      "estamina": 37,
+      "velocidade": 0,
+      "peso": 17,
+      "oxigenio": 33,
+      "comida": 33,
+      "nivel": 199
+    },
+    {
+      "id": "b56a0235-d41e-477a-ab1b-e8d783028aa4",
+      "especie": "Vitryon",
+      "nome": "vt-004-f-w",
+      "genero": "Female",
+      "vida": 45,
+      "dano": 35,
+      "estamina": 36,
+      "velocidade": 0,
+      "peso": 30,
+      "oxigenio": 33,
+      "comida": 29,
+      "nivel": 209
+    },
+    {
+      "id": "7c83571a-3be2-4e16-8995-facd4fc045f8",
+      "especie": "Vitryon",
+      "nome": "vt-005-m-w",
+      "genero": "Male",
+      "vida": 38,
+      "dano": 35,
+      "estamina": 28,
+      "velocidade": 0,
+      "peso": 37,
+      "oxigenio": 31,
+      "comida": 40,
+      "nivel": 210
     }
   ],
-  "especieFiltro": "Thyla-ED-DT"
+  "especieFiltro": "Vitryon"
 }
